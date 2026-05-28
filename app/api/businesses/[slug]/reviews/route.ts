@@ -19,7 +19,7 @@ function getVisitorHash(request: NextRequest) {
   const cfIp = request.headers.get("cf-connecting-ip")?.trim();
   const userAgent = request.headers.get("user-agent") ?? "unknown-agent";
   const visitor = `${forwardedFor ?? realIp ?? cfIp ?? "unknown-ip"}|${userAgent}`;
-  const secret = process.env.REVIEW_HASH_SECRET ?? process.env.NEXTAUTH_SECRET ?? "reservly-review-secret";
+  const secret = process.env.REVIEW_HASH_SECRET ?? process.env.NEXTAUTH_SECRET ?? "citapp-review-secret";
 
   return crypto.createHash("sha256").update(`${secret}:${visitor}`).digest("hex");
 }

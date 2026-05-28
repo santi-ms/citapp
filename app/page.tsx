@@ -728,7 +728,7 @@ export default function HomePage() {
                 <Link href="/terminos" className="hover:text-gray-900 transition-colors">Términos</Link>
                 <Link href="/privacidad" className="hover:text-gray-900 transition-colors">Privacidad</Link>
               </div>
-              <p className="text-xs text-gray-400">© {new Date().getFullYear()} Citapp · Desarrollado por <a href="https://kodo-labs.com" target="_blank" rel="noopener noreferrer" className="hover:text-gray-700 transition-colors">KodoLabs</a></p>
+              <p className="text-xs text-gray-400">© {new Date().getFullYear()} Citapp · Todos los derechos reservados</p>
             </div>
           </div>
         </div>
