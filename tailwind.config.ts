@@ -63,8 +63,8 @@ const config: Config = {
         ambient: "0 2px 60px rgba(26,28,29,0.06)",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "ui-sans-serif", "sans-serif"],
-        display: ["var(--font-jakarta)", "var(--font-inter)", "ui-sans-serif", "sans-serif"],
+        sans: ["var(--font-jakarta)", "var(--font-inter)", "ui-sans-serif", "sans-serif"],
+        display: ["var(--font-jakarta)", "ui-sans-serif", "sans-serif"],
       },
       keyframes: {
         "fade-up": {

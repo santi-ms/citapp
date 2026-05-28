@@ -269,6 +269,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── Social proof bar ── */}
+      <section className="border-y border-gray-100 bg-white px-5 py-5">
+        <div className="mx-auto max-w-5xl">
+          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+            {[
+              { value: "200+", label: "Negocios registrados", emoji: "🏪" },
+              { value: "10.000+", label: "Turnos gestionados", emoji: "📅" },
+              { value: "1.000+", label: "Seguidores en Instagram", emoji: "📱" },
+              { value: "4.9★", label: "Valoración promedio", emoji: "⭐" },
+            ].map(stat => (
+              <div key={stat.label} className="flex items-center gap-3">
+                <span className="text-2xl">{stat.emoji}</span>
+                <div>
+                  <p className="text-lg font-extrabold text-gray-900 leading-none">{stat.value}</p>
+                  <p className="text-xs text-gray-400 mt-0.5">{stat.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Niches ── */}
       <section className="border-y border-gray-100 bg-gray-50 px-5 py-8">
         <div className="mx-auto max-w-4xl">
