@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -64,8 +64,8 @@ export function AutoHideNav() {
             )}
           >
             <Image
-              src="/LogoCitapp.png"
-              alt="Citapp"
+              src="/LogoCitalo.png"
+              alt="Citalo"
               width={scrolled ? 120 : 132}
               height={scrolled ? 40 : 44}
               className="object-contain transition-all duration-500"
@@ -163,3 +163,4 @@ export function AutoHideNav() {
     </div>
   );
 }
+

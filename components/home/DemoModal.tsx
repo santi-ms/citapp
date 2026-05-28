@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
@@ -33,7 +33,7 @@ function ServiceMockup() {
         <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-primary to-primary-container flex items-center justify-center text-white font-bold text-sm">M</div>
         <div>
           <p className="text-sm font-bold text-gray-800">Mi Negocio</p>
-          <p className="text-[10px] text-gray-400">citapp.io/mi-negocio</p>
+          <p className="text-[10px] text-gray-400">citalo.ar/mi-negocio</p>
         </div>
       </div>
       {[
@@ -182,7 +182,7 @@ export function DemoButton() {
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-container shadow-sm">
                   <Sparkles className="h-3.5 w-3.5 text-white" />
                 </div>
-                <span className="text-sm font-bold text-gray-800">Así funciona Citapp</span>
+                <span className="text-sm font-bold text-gray-800">Así funciona Citalo</span>
               </div>
               <button
                 onClick={() => setOpen(false)}
@@ -242,7 +242,7 @@ export function DemoButton() {
                   <div className="h-1.5 w-1.5 rounded-full bg-red-400" />
                   <div className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
                   <div className="h-1.5 w-1.5 rounded-full bg-green-400" />
-                  <span className="ml-2 text-[8px] text-gray-300 font-mono">citapp.io/mi-negocio</span>
+                  <span className="ml-2 text-[8px] text-gray-300 font-mono">citalo.ar/mi-negocio</span>
                 </div>
                 {activeStep === 0 && <ServiceMockup />}
                 {activeStep === 1 && <DateTimeMockup />}
@@ -291,3 +291,4 @@ export function DemoButton() {
     </>
   );
 }
+

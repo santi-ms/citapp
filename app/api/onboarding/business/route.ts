@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import { sendBusinessWelcome } from "@/lib/email/templates";
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
         ownerName: user.name ?? "Owner",
         ownerEmail: user.email,
         businessName: business.name,
-        loginUrl: `${process.env.NEXTAUTH_URL ?? "https://citapp.io"}/login`,
+        loginUrl: `${process.env.NEXTAUTH_URL ?? "https://citalo.ar"}/login`,
       }).catch(console.error);
     }
 
@@ -100,3 +100,4 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Error al crear el negocio" }, { status: 500 });
   }
 }
+

@@ -207,7 +207,7 @@ export default function BusinessProfilePage({ params }: { params: { slug: string
         <div className="border-t border-gray-100 py-4 text-center">
           <p className="text-xs text-gray-400">
             Powered by{" "}
-            <a href="/" className="font-semibold text-primary hover:underline">Citapp</a>
+            <a href="/" className="font-semibold text-primary hover:underline">Citalo</a>
           </p>
         </div>
       </div>

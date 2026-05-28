@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
 import bcrypt from "bcryptjs";
@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
     });
 
     // Enviar email con credenciales al nuevo staff
-    const loginUrl = `${process.env.NEXTAUTH_URL ?? "https://citapp.io"}/login`;
+    const loginUrl = `${process.env.NEXTAUTH_URL ?? "https://citalo.ar"}/login`;
     try {
       await sendStaffWelcome({
         staffName: name,
@@ -146,3 +146,4 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Error al agregar empleado" }, { status: 500 });
   }
 }
+

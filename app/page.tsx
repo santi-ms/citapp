@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -26,9 +26,9 @@ import { AutoHideNav } from "@/components/home/AutoHideNav";
 import { ReservbotShowcase } from "@/components/home/ReservbotShowcase";
 
 export const metadata: Metadata = {
-  title: "Citapp — Sistema de turnos online para tu negocio",
+  title: "Citalo — Sistema de turnos online para tu negocio",
   description:
-    "Citapp es el sistema de turnos online para peluquerías, psicólogos, nutricionistas y más. Gestioná tu agenda online, recibí reservas 24/7 y automatizá confirmaciones. Gratis hasta 10 turnos/mes.",
+    "Citalo es el sistema de turnos online para peluquerías, psicólogos, nutricionistas y más. Gestioná tu agenda online, recibí reservas 24/7 y automatizá confirmaciones. Gratis hasta 10 turnos/mes.",
   keywords: [
     "sistema de turnos online",
     "agenda online",
@@ -38,19 +38,19 @@ export const metadata: Metadata = {
     "turnos online Argentina",
     "reservar turno online",
   ],
-  alternates: { canonical: "https://citapp.io" },
+  alternates: { canonical: "https://citalo.ar" },
   openGraph: {
-    title: "Citapp — Sistema de turnos online para tu negocio",
+    title: "Citalo — Sistema de turnos online para tu negocio",
     description:
       "Gestioná tu agenda online y recibí reservas 24/7. Tus clientes eligen servicio, fecha y hora sin llamadas ni WhatsApp. Probalo gratis.",
-    url: "https://citapp.io",
-    siteName: "Citapp",
+    url: "https://citalo.ar",
+    siteName: "Citalo",
     locale: "es_AR",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Citapp — Sistema de turnos online",
+    title: "Citalo — Sistema de turnos online",
     description:
       "Recibí reservas 24/7 sin llamadas ni WhatsApp. Sistema de turnos online para profesionales y negocios.",
   },
@@ -67,7 +67,7 @@ const NICHES = [
 
 const FAQS = [
   {
-    q: "¿Necesito conocimientos técnicos para configurar Citapp?",
+    q: "¿Necesito conocimientos técnicos para configurar Citalo?",
     a: "No. El proceso tarda menos de 5 minutos: creás tu cuenta, cargás tus servicios y horarios, y ya tenés tu link de reservas listo para compartir. Sin código, sin instalaciones.",
   },
   {
@@ -91,12 +91,12 @@ const FAQS = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Citapp",
-  url: "https://citapp.io",
+  name: "Citalo",
+  url: "https://citalo.ar",
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "Citapp es un sistema de gestión de turnos online para profesionales y negocios. Permite recibir reservas 24/7, gestionar la agenda y enviar confirmaciones automáticas.",
+    "Citalo es un sistema de gestión de turnos online para profesionales y negocios. Permite recibir reservas 24/7, gestionar la agenda y enviar confirmaciones automáticas.",
   offers: {
     "@type": "Offer",
     price: "0",
@@ -264,7 +264,7 @@ export default function HomePage() {
               </div>
               <div className="flex-1 mx-4">
                 <div className="mx-auto max-w-xs rounded-lg bg-gray-100 px-3 py-1.5 text-xs text-gray-400 font-mono text-center">
-                  citapp.io/admin/dashboard
+                  citalo.ar/admin/dashboard
                 </div>
               </div>
             </div>
@@ -488,21 +488,21 @@ export default function HomePage() {
       <ReservbotShowcase />
 
       {/* ── SEO Content ─────────────────────────────────────────────────── */}
-      <section aria-label="Qué es Citapp" className="relative px-5 py-16 overflow-hidden">
+      <section aria-label="Qué es Citalo" className="relative px-5 py-16 overflow-hidden">
         <div className="relative mx-auto max-w-4xl">
           <div className="grid gap-10 md:grid-cols-3">
             {[
               {
-                title: "¿Qué es Citapp?",
+                title: "¿Qué es Citalo?",
                 icon: <Sparkles className="h-5 w-5" />,
                 color: "bg-primary/10 text-primary",
-                text: <>Citapp es un <strong>sistema de turnos online</strong> pensado para profesionales y pequeños negocios que atienden por cita. Peluquerías, psicólogos, nutricionistas, odontólogos, fisioterapeutas y muchos más usan Citapp para gestionar su agenda sin llamadas, sin mensajes de WhatsApp y sin papel. Tus clientes reservan directamente desde su celular las 24 horas del día, y vos recibís una notificación al instante.</>,
+                text: <>Citalo es un <strong>sistema de turnos online</strong> pensado para profesionales y pequeños negocios que atienden por cita. Peluquerías, psicólogos, nutricionistas, odontólogos, fisioterapeutas y muchos más usan Citalo para gestionar su agenda sin llamadas, sin mensajes de WhatsApp y sin papel. Tus clientes reservan directamente desde su celular las 24 horas del día, y vos recibís una notificación al instante.</>,
               },
               {
                 title: "Sistema de reservas online para tu negocio",
                 icon: <Building2 className="h-5 w-5" />,
                 color: "bg-blue-50 text-blue-600",
-                text: <>Con Citapp creás tu perfil de negocio en minutos: configurás tus servicios, tus horarios de atención y generás tu link personalizado para compartir con tus clientes. Cada reserva dispara una confirmación automática por email. Vos podés confirmar, rechazar o cancelar turnos desde tu panel, sin depender de nadie. Es la solución de <strong>gestión de turnos</strong> más simple del mercado para profesionales independientes.</>,
+                text: <>Con Citalo creás tu perfil de negocio en minutos: configurás tus servicios, tus horarios de atención y generás tu link personalizado para compartir con tus clientes. Cada reserva dispara una confirmación automática por email. Vos podés confirmar, rechazar o cancelar turnos desde tu panel, sin depender de nadie. Es la solución de <strong>gestión de turnos</strong> más simple del mercado para profesionales independientes.</>,
               },
               {
                 title: "Beneficios de digitalizar tu agenda",
@@ -599,7 +599,7 @@ export default function HomePage() {
               Testimonios
             </div>
             <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">Lo que dicen nuestros usuarios</h2>
-            <p className="mt-4 text-gray-500 text-lg">Negocios reales que ya gestionan sus turnos con Citapp</p>
+            <p className="mt-4 text-gray-500 text-lg">Negocios reales que ya gestionan sus turnos con Citalo</p>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-3">
@@ -714,7 +714,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-5xl">
           <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
             <div className="flex flex-col items-center sm:items-start gap-2">
-              <Image src="/LogoCitapp.png" alt="Citapp" width={100} height={40} className="object-contain" />
+              <Image src="/LogoCitalo.png" alt="Citalo" width={100} height={40} className="object-contain" />
               <p className="text-xs text-gray-400 max-w-xs text-center sm:text-left">
                 El sistema de turnos online más simple para profesionales y negocios.
               </p>
@@ -728,7 +728,7 @@ export default function HomePage() {
                 <Link href="/terminos" className="hover:text-gray-900 transition-colors">Términos</Link>
                 <Link href="/privacidad" className="hover:text-gray-900 transition-colors">Privacidad</Link>
               </div>
-              <p className="text-xs text-gray-400">© {new Date().getFullYear()} Citapp · Todos los derechos reservados</p>
+              <p className="text-xs text-gray-400">© {new Date().getFullYear()} Citalo · Todos los derechos reservados</p>
             </div>
           </div>
         </div>
@@ -738,3 +738,4 @@ export default function HomePage() {
     </main>
   );
 }
+

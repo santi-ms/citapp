@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { MainShell } from "@/components/layout/MainShell";
 import { Home, CalendarDays, Plus, UserCircle } from "lucide-react";
 
 export default function MisReservasLayout({ children }: { children: ReactNode }) {
   return (
     <MainShell
-      appLabel="Citapp"
+      appLabel="Citalo"
       minimalHeader={true}
       showBottomNav={true}
       expandedSidebar={true}
@@ -20,3 +20,4 @@ export default function MisReservasLayout({ children }: { children: ReactNode })
     </MainShell>
   );
 }
+

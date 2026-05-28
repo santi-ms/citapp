@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { sendEmail } from "@/lib/email/resend";
@@ -105,7 +105,7 @@ export async function POST(request: NextRequest) {
 
     await sendEmail({
       to: String(email),
-      subject: `${code} es tu código de verificación de Citapp`,
+      subject: `${code} es tu código de verificación de Citalo`,
       html: `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Verificá tu cuenta</title></head>
@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 16px;">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
   <tr><td align="center" style="padding-bottom:20px;">
-    <span style="background:#2563EB;border-radius:10px;padding:8px 16px;color:#fff;font-size:16px;font-weight:700;">📅 Citapp</span>
+    <span style="background:#2563EB;border-radius:10px;padding:8px 16px;color:#fff;font-size:16px;font-weight:700;">📅 Citalo</span>
   </td></tr>
   <tr><td style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.07);">
     <table width="100%" cellpadding="0" cellspacing="0"><tr>
@@ -149,3 +149,4 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+

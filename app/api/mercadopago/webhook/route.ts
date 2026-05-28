@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { createHmac } from "crypto";
 import { mp } from "@/lib/mercadopago";
 import { prisma } from "@/lib/prisma";
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
           : null;
 
         // Intento 2: si no matcheó por email, buscar negocios con pending marker
-        // (cubre caso donde el email de MP difiere del de Citapp)
+        // (cubre caso donde el email de MP difiere del de Citalo)
         if (!business) {
           business = await prisma.business.findFirst({
             where: {
@@ -176,3 +176,4 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Webhook error" }, { status: 500 });
   }
 }
+

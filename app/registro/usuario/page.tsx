@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useState } from "react";
 import Image from "next/image";
@@ -82,7 +82,7 @@ function RegistroUsuarioForm() {
     <main className="flex min-h-screen items-center justify-center bg-background p-4 py-12">
       <div className="w-full max-w-sm rounded-2xl bg-surface p-6 shadow-card ring-1 ring-black/[0.04]">
         <div className="mb-6 flex justify-center">
-          <Image src="/LogoCitapp.png" alt="Citapp" width={140} height={56} className="object-contain" />
+          <Image src="/LogoCitalo.png" alt="Citalo" width={140} height={56} className="object-contain" />
         </div>
         <h1 className="text-xl font-bold text-text">Crear cuenta</h1>
         <p className="mt-1 text-sm text-text-muted">
@@ -202,3 +202,4 @@ export default function RegistroUsuarioPage() {
     </Suspense>
   );
 }
+

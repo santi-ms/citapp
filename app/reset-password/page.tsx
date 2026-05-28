@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useState } from "react";
 import Image from "next/image";
@@ -49,7 +49,7 @@ function ResetPasswordForm() {
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex justify-center">
-          <Link href="/"><Image src="/LogoCitapp.png" alt="Citapp" width={140} height={56} className="object-contain" /></Link>
+          <Link href="/"><Image src="/LogoCitalo.png" alt="Citalo" width={140} height={56} className="object-contain" /></Link>
         </div>
 
         <div className="flex items-center gap-3 mb-6">
@@ -146,3 +146,4 @@ export default function ResetPasswordPage() {
     </Suspense>
   );
 }
+

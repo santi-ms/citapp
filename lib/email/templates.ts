@@ -1,4 +1,4 @@
-import { sendEmail } from './resend';
+﻿import { sendEmail } from './resend';
 import { normalizeBusinessTimezone } from '@/lib/timezone';
 
 interface BookingEmailData {
@@ -13,7 +13,7 @@ interface BookingEmailData {
   timeZone?: string | null;
 }
 
-const BASE_URL = process.env.NEXTAUTH_URL || 'https://citapp.io';
+const BASE_URL = process.env.NEXTAUTH_URL || 'https://citalo.ar';
 
 function fmt(d: Date, timeZone?: string | null) {
   return d.toLocaleDateString('es-AR', {
@@ -38,14 +38,14 @@ function layout(headerBg: string, icon: string, title: string, subtitle: string,
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Citapp</title>
+<title>Citalo</title>
 </head>
 <body style="margin:0;padding:0;background:#F5F5FA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 16px;">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:540px;">
   <!-- Logo -->
   <tr><td align="center" style="padding-bottom:20px;">
-    <span style="background:#2563EB;border-radius:10px;padding:8px 16px;color:#fff;font-size:16px;font-weight:700;">📅 Citapp</span>
+    <span style="background:#2563EB;border-radius:10px;padding:8px 16px;color:#fff;font-size:16px;font-weight:700;">📅 Citalo</span>
   </td></tr>
   <!-- Card -->
   <tr><td style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.07);">
@@ -65,7 +65,7 @@ function layout(headerBg: string, icon: string, title: string, subtitle: string,
   <!-- Footer -->
   <tr><td align="center" style="padding:20px 0 0;">
     <p style="margin:0;font-size:11px;color:#9CA3AF;">Mensaje automático · No respondas este email</p>
-    <p style="margin:3px 0 0;font-size:11px;color:#9CA3AF;">© ${new Date().getFullYear()} Citapp</p>
+    <p style="margin:3px 0 0;font-size:11px;color:#9CA3AF;">© ${new Date().getFullYear()} Citalo</p>
   </td></tr>
 </table>
 </td></tr></table>
@@ -210,7 +210,7 @@ export async function sendBusinessWelcome({
   const html = layout(
     'linear-gradient(135deg,#2563EB,#3B82F6)',
     '🎉',
-    `¡Bienvenido a Citapp!`,
+    `¡Bienvenido a Citalo!`,
     `Tu negocio "${businessName}" ya está activo`,
     `<p style="margin:0 0 6px;font-size:15px;color:#111827;">Hola <strong>${ownerName}</strong>,</p>
      <p style="margin:0 0 16px;font-size:14px;color:#6B7280;line-height:1.6;">
@@ -227,7 +227,7 @@ export async function sendBusinessWelcome({
   );
   return sendEmail({
     to: ownerEmail,
-    subject: `Tu negocio "${businessName}" ya está en Citapp`,
+    subject: `Tu negocio "${businessName}" ya está en Citalo`,
     html,
   });
 }
@@ -242,13 +242,13 @@ export async function sendNewSubscriptionAlert({
   contactEmail: string;
   plan: string;
 }) {
-  const superAdminEmail = process.env.SUPER_ADMIN_EMAIL ?? 'superadmin@citapp.io';
-  const appUrl = process.env.NEXTAUTH_URL ?? 'https://citapp.io';
+  const superAdminEmail = process.env.SUPER_ADMIN_EMAIL ?? 'superadmin@citalo.ar';
+  const appUrl = process.env.NEXTAUTH_URL ?? 'https://citalo.ar';
   const html = layout(
     'linear-gradient(135deg,#16A34A,#22c55e)',
     '💰',
     '¡Nueva suscripción!',
-    'Un negocio pagó un plan en Citapp',
+    'Un negocio pagó un plan en Citalo',
     `<p style="margin:0 0 16px;font-size:14px;color:#6B7280;line-height:1.6;">
        Se registró un nuevo pago. Creá la cuenta del negocio desde el panel de Super Admin y el sistema enviará automáticamente las credenciales al owner.
      </p>
@@ -307,7 +307,7 @@ export async function sendProActivated({
     `${businessName} ya tiene acceso a todas las funciones`,
     `<p style="margin:0 0 6px;font-size:15px;color:#111827;">Hola <strong>${ownerName}</strong>,</p>
      <p style="margin:0 0 16px;font-size:14px;color:#6B7280;line-height:1.6;">
-       Tu suscripción al <strong>Plan Pro</strong> fue activada exitosamente. Ahora tenés acceso a todas las funciones premium de Citapp.
+       Tu suscripción al <strong>Plan Pro</strong> fue activada exitosamente. Ahora tenés acceso a todas las funciones premium de Citalo.
      </p>
      ${detailsBlock([
        { label: 'Negocio', value: businessName },
@@ -405,7 +405,7 @@ export async function sendStaffWelcome({
     `Ahora sos parte de "${businessName}"`,
     `<p style="margin:0 0 6px;font-size:15px;color:#111827;">Hola <strong>${staffName}</strong>,</p>
      <p style="margin:0 0 16px;font-size:14px;color:#6B7280;line-height:1.6;">
-       El dueño de <strong>${businessName}</strong> te agregó como miembro del equipo en Citapp. Estos son tus datos de acceso:
+       El dueño de <strong>${businessName}</strong> te agregó como miembro del equipo en Citalo. Estos son tus datos de acceso:
      </p>
      ${detailsBlock([
        { label: 'Email', value: staffEmail },
@@ -418,7 +418,7 @@ export async function sendStaffWelcome({
   );
   return sendEmail({
     to: staffEmail,
-    subject: `Fuiste agregado al equipo de "${businessName}" en Citapp`,
+    subject: `Fuiste agregado al equipo de "${businessName}" en Citalo`,
     html,
   });
 }
@@ -447,7 +447,7 @@ export async function sendPasswordReset({
   );
   return sendEmail({
     to: email,
-    subject: 'Recuperá tu contraseña de Citapp',
+    subject: 'Recuperá tu contraseña de Citalo',
     html,
   });
 }
@@ -500,3 +500,4 @@ export async function sendNewBookingAlert({
     html,
   });
 }
+

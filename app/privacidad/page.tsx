@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad — Citapp",
-  description: "Política de privacidad y tratamiento de datos personales de Citapp.",
+  title: "Política de Privacidad — Citalo",
+  description: "Política de privacidad y tratamiento de datos personales de Citalo.",
 };
 
 export default function PrivacidadPage() {
@@ -14,7 +14,7 @@ export default function PrivacidadPage() {
       <header className="border-b border-gray-100 px-5 py-4">
         <div className="mx-auto max-w-3xl flex items-center justify-between">
           <Link href="/">
-            <Image src="/LogoCitapp.png" alt="Citapp" width={110} height={44} className="object-contain" />
+            <Image src="/LogoCitalo.png" alt="Citalo" width={110} height={44} className="object-contain" />
           </Link>
           <Link href="/" className="text-sm text-gray-500 hover:text-gray-900 transition-colors">← Volver al inicio</Link>
         </div>
@@ -28,7 +28,7 @@ export default function PrivacidadPage() {
 
           <section>
             <h2 className="text-base font-bold text-gray-900 mb-2">1. Responsable del tratamiento</h2>
-            <p>Citapp, con email de contacto <a href="mailto:info@citapp.io" className="text-primary hover:underline">info@citapp.io</a>, es el responsable del tratamiento de los datos personales recopilados a través de la plataforma Citapp, en cumplimiento de la Ley 25.326 de Protección de Datos Personales de la República Argentina.</p>
+            <p>Citalo, con email de contacto <a href="mailto:info@citalo.ar" className="text-primary hover:underline">info@citalo.ar</a>, es el responsable del tratamiento de los datos personales recopilados a través de la plataforma Citalo, en cumplimiento de la Ley 25.326 de Protección de Datos Personales de la República Argentina.</p>
           </section>
 
           <section>
@@ -105,7 +105,7 @@ export default function PrivacidadPage() {
               <li><strong>Supresión:</strong> solicitar la eliminación de sus datos.</li>
               <li><strong>Oposición:</strong> oponerse a determinados tratamientos.</li>
             </ul>
-            <p className="mt-3">Para ejercer estos derechos, escribinos a <a href="mailto:info@citapp.io" className="text-primary hover:underline">info@citapp.io</a> con el asunto "Derechos ARSO". La AAIP (Agencia de Acceso a la Información Pública) es el organismo de control competente en la materia.</p>
+            <p className="mt-3">Para ejercer estos derechos, escribinos a <a href="mailto:info@citalo.ar" className="text-primary hover:underline">info@citalo.ar</a> con el asunto "Derechos ARSO". La AAIP (Agencia de Acceso a la Información Pública) es el organismo de control competente en la materia.</p>
           </section>
 
           <section>
@@ -130,7 +130,7 @@ export default function PrivacidadPage() {
 
           <section>
             <h2 className="text-base font-bold text-gray-900 mb-2">12. Contacto</h2>
-            <p>Para consultas sobre privacidad o el ejercicio de sus derechos, contactanos en <a href="mailto:info@citapp.io" className="text-primary hover:underline">info@citapp.io</a>.</p>
+            <p>Para consultas sobre privacidad o el ejercicio de sus derechos, contactanos en <a href="mailto:info@citalo.ar" className="text-primary hover:underline">info@citalo.ar</a>.</p>
           </section>
 
         </div>
@@ -138,7 +138,7 @@ export default function PrivacidadPage() {
 
       <footer className="border-t border-gray-100 px-5 py-6 mt-8">
         <div className="mx-auto max-w-3xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-400">
-          <p>© {new Date().getFullYear()} Citapp · Todos los derechos reservados</p>
+          <p>© {new Date().getFullYear()} Citalo · Todos los derechos reservados</p>
           <div className="flex gap-4">
             <Link href="/terminos" className="hover:text-gray-700 transition-colors">Términos</Link>
             <Link href="/privacidad" className="hover:text-gray-700 transition-colors">Privacidad</Link>
@@ -148,3 +148,4 @@ export default function PrivacidadPage() {
     </div>
   );
 }
+

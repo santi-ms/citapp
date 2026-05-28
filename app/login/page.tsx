@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useState } from "react";
 import Image from "next/image";
@@ -76,7 +76,7 @@ function LoginForm() {
 
         <div className="relative flex flex-col justify-center px-12 xl:px-16 text-white">
           <div className="flex items-center gap-3 mb-8">
-            <Link href="/"><Image src="/LogoCitapp.png" alt="Citapp" width={140} height={56} className="object-contain brightness-0 invert" /></Link>
+            <Link href="/"><Image src="/LogoCitalo.png" alt="Citalo" width={140} height={56} className="object-contain brightness-0 invert" /></Link>
           </div>
           <h2 className="text-3xl xl:text-4xl font-extrabold leading-tight">
             Bienvenido de vuelta
@@ -110,7 +110,7 @@ function LoginForm() {
         <div className="w-full max-w-sm">
           {/* Mobile logo */}
           <div className="mb-8 flex justify-center lg:hidden">
-            <Link href="/"><Image src="/LogoCitapp.png" alt="Citapp" width={140} height={56} className="object-contain" /></Link>
+            <Link href="/"><Image src="/LogoCitalo.png" alt="Citalo" width={140} height={56} className="object-contain" /></Link>
           </div>
 
           <div className="flex items-center gap-3 mb-2">
@@ -258,3 +258,4 @@ export default function LoginPage() {
     </Suspense>
   );
 }
+

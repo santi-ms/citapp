@@ -1,4 +1,4 @@
-"use server";
+﻿"use server";
 
 import { BookingStatus, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -238,7 +238,7 @@ async function sendCreateNotifications(
   }
 
   const owner = booking.business.owner;
-  const calendarUrl = `${process.env.NEXTAUTH_URL ?? "https://citapp.io"}/admin/calendar`;
+  const calendarUrl = `${process.env.NEXTAUTH_URL ?? "https://citalo.ar"}/admin/calendar`;
   const alertData = {
     clientName: input.guestName ?? booking.client?.name ?? "Invitado",
     serviceName,
@@ -596,3 +596,4 @@ export async function updateBookingStatus(args: { bookingId: string; actor: Acto
 
   return updated;
 }
+

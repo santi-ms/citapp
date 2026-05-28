@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+﻿import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/dashboard", "/mis-reservas", "/perfil", "/admin", "/super-admin", "/api/"],
     },
-    sitemap: "https://citapp.io/sitemap.xml",
+    sitemap: "https://citalo.ar/sitemap.xml",
   };
 }
+
