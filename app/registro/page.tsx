@@ -1,4 +1,4 @@
-import Image from "next/image";
+﻿import Image from "next/image";
 import Link from "next/link";
 import { Building2, User, ArrowRight, Calendar, CheckCircle } from "lucide-react";
 
@@ -7,10 +7,10 @@ export default function RegistroSelectorPage() {
     <main className="flex min-h-screen items-center justify-center bg-background p-4 py-12">
       <div className="w-full max-w-lg">
         <div className="mb-8 flex justify-center">
-          <Link href="/"><Image src="/LogoCitapp.png" alt="Citapp" width={140} height={56} className="object-contain" /></Link>
+          <Link href="/"><Image src="/LogoCitalo.png" alt="Citalo" width={140} height={56} className="object-contain" /></Link>
         </div>
 
-        <h1 className="text-2xl font-bold text-text text-center">¿Cómo querés usar Citapp?</h1>
+        <h1 className="text-2xl font-bold text-text text-center">¿Cómo querés usar Citalo?</h1>
         <p className="mt-2 text-sm text-text-muted text-center max-w-sm mx-auto">
           Elegí el tipo de cuenta según lo que necesités
         </p>
@@ -54,7 +54,7 @@ export default function RegistroSelectorPage() {
             </div>
             <h2 className="text-base font-bold text-text">Quiero reservar turnos</h2>
             <p className="mt-1.5 text-xs text-text-muted leading-relaxed">
-              Quiero reservar turnos en negocios que usen Citapp.
+              Quiero reservar turnos en negocios que usen Citalo.
             </p>
             <ul className="mt-4 space-y-1.5">
               {["Reservar en cualquier negocio", "Ver y gestionar mis turnos", "Cancelar o reprogramar"].map(f => (
@@ -81,3 +81,4 @@ export default function RegistroSelectorPage() {
     </main>
   );
 }
+

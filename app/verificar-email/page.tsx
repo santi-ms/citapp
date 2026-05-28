@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -279,7 +279,7 @@ export default function VerificarEmailPage() {
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="mb-8 flex justify-center">
-          <Image src="/LogoCitapp.png" alt="Citapp" width={130} height={52} className="object-contain" />
+          <Image src="/LogoCitalo.png" alt="Citalo" width={130} height={52} className="object-contain" />
         </div>
         <div className="rounded-2xl bg-surface p-8 shadow-card">
           <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-primary-soft" />}>
@@ -290,3 +290,4 @@ export default function VerificarEmailPage() {
     </div>
   );
 }
+

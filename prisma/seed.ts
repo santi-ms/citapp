@@ -1,4 +1,4 @@
-import { PrismaClient } from "@prisma/client";
+﻿import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
@@ -18,7 +18,7 @@ async function main() {
   const superAdminEmail =
     process.env.SEED_SUPER_ADMIN_EMAIL?.trim() ||
     process.env.SUPER_ADMIN_EMAIL?.trim() ||
-    "superadmin@citapp.io";
+    "superadmin@citalo.ar";
   const superAdminHash = await bcrypt.hash(requiredSeedPassword("SEED_SUPER_ADMIN_PASSWORD"), 10);
   const ownerHash = await bcrypt.hash(requiredSeedPassword("SEED_OWNER_PASSWORD"), 10);
   const staffHash = await bcrypt.hash(requiredSeedPassword("SEED_STAFF_PASSWORD"), 10);
@@ -59,7 +59,7 @@ async function main() {
       data: {
         name: "Demo Negocio",
         slug: "demo-negocio",
-        description: "Negocio de prueba para Citapp",
+        description: "Negocio de prueba para Citalo",
         status: "ACTIVE",
         plan: "FREE",
         ownerId: owner.id,
@@ -156,10 +156,10 @@ async function main() {
 
   // ── Usuario demo cliente ──
   await prisma.user.upsert({
-    where: { email: "usuario@citapp.io" },
+    where: { email: "usuario@citalo.ar" },
     update: { password: userHash },
     create: {
-      email: "usuario@citapp.io",
+      email: "usuario@citalo.ar",
       name: "Usuario Demo",
       password: userHash,
       role: "USER",
@@ -171,7 +171,7 @@ async function main() {
   console.log(`Super Admin:  ${superAdminEmail} / SEED_SUPER_ADMIN_PASSWORD`);
   console.log("Owner:        owner@demo-negocio.com  / SEED_OWNER_PASSWORD");
   console.log("Staff:        staff@demo-negocio.com  / SEED_STAFF_PASSWORD");
-  console.log("Cliente demo: usuario@citapp.io    / SEED_USER_PASSWORD");
+  console.log("Cliente demo: usuario@citalo.ar    / SEED_USER_PASSWORD");
   console.log("─────────────────────────────────────");
 }
 
@@ -182,3 +182,4 @@ main()
     prisma.$disconnect();
     process.exit(1);
   });
+

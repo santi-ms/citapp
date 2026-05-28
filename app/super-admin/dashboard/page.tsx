@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import { Building2, CalendarCheck, Users, TrendingUp } from "lucide-react";
@@ -82,7 +82,7 @@ export default function SuperAdminDashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-xl font-semibold text-text">Plataforma Citapp</h2>
+        <h2 className="text-xl font-semibold text-text">Plataforma Citalo</h2>
         <p className="mt-1 text-sm text-text-muted">Resumen general de todos los negocios</p>
       </div>
 
@@ -156,3 +156,4 @@ export default function SuperAdminDashboardPage() {
     </div>
   );
 }
+

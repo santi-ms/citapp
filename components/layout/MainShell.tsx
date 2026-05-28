@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -67,10 +67,10 @@ function DesktopSidebar({ appLabel, navItems, pathname, alwaysExpanded = false, 
       <div className="flex h-[64px] shrink-0 items-center px-4 gap-3 overflow-hidden">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl overflow-hidden">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/LogoCitapp.png" alt="Citapp" className="h-full w-full object-contain" />
+          <img src="/LogoCitalo.png" alt="Citalo" className="h-full w-full object-contain" />
         </div>
         <div className={cn("flex flex-col overflow-hidden whitespace-nowrap transition-all duration-150", isExpanded ? "opacity-100 max-w-[160px]" : "opacity-0 max-w-0")}>
-          <span className="text-sm font-semibold text-text">Citapp</span>
+          <span className="text-sm font-semibold text-text">Citalo</span>
           <span className="text-[11px] text-text-muted">Gestión de turnos</span>
         </div>
       </div>
@@ -170,7 +170,7 @@ function MobileSidebar({ appLabel, navItems, pathname, open, onOpenChange, deskt
 
         {/* Logo */}
         <div className="flex h-[64px] shrink-0 items-center px-4">
-          <Image src="/LogoCitapp.png" alt="Citapp" width={130} height={52} className="object-contain" />
+          <Image src="/LogoCitalo.png" alt="Citalo" width={130} height={52} className="object-contain" />
         </div>
 
         {/* Nav */}
@@ -224,7 +224,7 @@ export function MainShell({
   title,
   children,
   headerRight,
-  appLabel = "Citapp",
+  appLabel = "Citalo",
   appSubtitle,
   navItems = [],
   minimalHeader = false,
@@ -327,3 +327,4 @@ export function MainShell({
     </div>
   );
 }
+

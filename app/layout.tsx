@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import "../styles/globals.css";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SessionProvider } from "@/components/providers/SessionProvider";
@@ -14,11 +14,11 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Citapp — Sistema de turnos online",
-    template: "%s | Citapp",
+    default: "Citalo — Sistema de turnos online",
+    template: "%s | Citalo",
   },
   description:
-    "Citapp: gestioná tu agenda online y recibí reservas 24/7. Sistema de turnos para peluquerías, psicólogos, nutricionistas y más. Gratis hasta 10 turnos/mes.",
+    "Citalo: gestioná tu agenda online y recibí reservas 24/7. Sistema de turnos para peluquerías, psicólogos, nutricionistas y más. Gratis hasta 10 turnos/mes.",
   keywords: [
     "sistema de turnos online",
     "agenda online",
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     "software de reservas",
     "turnos online Argentina",
   ],
-  metadataBase: new URL("https://citapp.io"),
+  metadataBase: new URL("https://citalo.ar"),
   verification: {
     google: "C-O3WmRZILMrzD64mTODBygLsvSDoklGUYm_5buu24g",
   },
@@ -36,17 +36,17 @@ export const metadata: Metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Citapp — Sistema de turnos online",
+    title: "Citalo — Sistema de turnos online",
     description:
       "Tus clientes reservan 24/7 desde su celular. Vos controlás todo desde un panel simple y profesional.",
-    siteName: "Citapp",
+    siteName: "Citalo",
     locale: "es_AR",
     type: "website",
-    url: "https://citapp.io",
+    url: "https://citalo.ar",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Citapp — Sistema de turnos online",
+    title: "Citalo — Sistema de turnos online",
     description:
       "Recibí reservas 24/7 sin llamadas ni WhatsApp. Sistema de turnos online para profesionales y negocios.",
   },
@@ -67,4 +67,5 @@ export default function RootLayout({
     </html>
   );
 }
+
 

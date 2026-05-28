@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState, useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
@@ -463,7 +463,7 @@ function AvailabilityStep({ onComplete }: { onComplete: () => void }) {
 
 function ShareStep({ slug, businessName, onComplete }: { slug: string; businessName: string; onComplete: () => void }) {
   const [copied, setCopied] = useState(false);
-  const bookingUrl = `https://citapp.io/reservar/${slug}`;
+  const bookingUrl = `https://citalo.ar/reservar/${slug}`;
 
   const copyLink = () => {
     navigator.clipboard.writeText(bookingUrl);
@@ -653,3 +653,4 @@ export function OnboardingWizard({ onComplete }: { onComplete: () => void }) {
     </div>
   );
 }
+

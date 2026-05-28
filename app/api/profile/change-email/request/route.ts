@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -32,7 +32,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (!user.password) {
-      return NextResponse.json({ error: "Las cuentas creadas con Google no pueden cambiar el email desde Citapp." }, { status: 400 });
+      return NextResponse.json({ error: "Las cuentas creadas con Google no pueden cambiar el email desde Citalo." }, { status: 400 });
     }
 
     if (!currentPassword) {
@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
       identifier: `email-change:${user.id}:${newEmail}`,
       email: newEmail,
       name: user.name,
-      subject: "Confirma el cambio de email de Citapp",
+      subject: "Confirma el cambio de email de Citalo",
       title: "Confirma tu nuevo email",
       intro: "Usa este codigo para cambiar el email de acceso de tu cuenta.",
     });
@@ -63,3 +63,4 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "No se pudo enviar el codigo." }, { status: 500 });
   }
 }
+

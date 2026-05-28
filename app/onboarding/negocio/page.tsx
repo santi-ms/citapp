@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -58,7 +58,7 @@ function OnboardingNegocioForm() {
     <main className="flex min-h-screen items-center justify-center bg-background px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center">
-          <Image src="/LogoCitapp.png" alt="Citapp" width={140} height={56} className="object-contain" />
+          <Image src="/LogoCitalo.png" alt="Citalo" width={140} height={56} className="object-contain" />
         </div>
 
         <div className="rounded-2xl bg-surface p-8 shadow-lg ring-1 ring-border-subtle">
@@ -141,3 +141,4 @@ export default function OnboardingNegocioPage() {
     </Suspense>
   );
 }
+

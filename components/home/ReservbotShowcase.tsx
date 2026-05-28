@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import {
   ArrowRight,
   Bot,
@@ -99,7 +99,7 @@ export function ReservbotShowcase() {
             Reservbot entiende tu agenda y te ayuda a operar mas rapido
           </h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-gray-500">
-            El asistente interno de Citapp responde preguntas del negocio, resume turnos por empleado y prepara acciones como cancelar o reprogramar, siempre con confirmacion antes de tocar datos sensibles.
+            El asistente interno de Citalo responde preguntas del negocio, resume turnos por empleado y prepara acciones como cancelar o reprogramar, siempre con confirmacion antes de tocar datos sensibles.
           </p>
 
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -118,7 +118,7 @@ export function ReservbotShowcase() {
               href="/registro/negocio"
               className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-primary px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-primary/20 transition-all hover:bg-primary-container"
             >
-              Probar Citapp
+              Probar Citalo
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
             <a
@@ -140,7 +140,7 @@ export function ReservbotShowcase() {
                   <span className="h-2.5 w-2.5 rounded-full bg-yellow-400" />
                   <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
                 </div>
-                <span className="ml-2 text-xs font-medium text-white/45">citapp.io/admin</span>
+                <span className="ml-2 text-xs font-medium text-white/45">citalo.ar/admin</span>
               </div>
               <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] font-bold text-white">
                 <Play className="h-3 w-3 fill-white" />
@@ -248,3 +248,4 @@ export function ReservbotShowcase() {
     </section>
   );
 }
+

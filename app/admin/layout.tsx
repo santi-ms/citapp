@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -82,7 +82,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
 
   return (
     <MainShell
-      appLabel="Citapp"
+      appLabel="Citalo"
       minimalHeader={true}
       navItems={isOwner ? ownerNav : staffNav}
     >
@@ -92,3 +92,4 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     </MainShell>
   );
 }
+

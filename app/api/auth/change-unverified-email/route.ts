@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import {
@@ -57,7 +57,7 @@ export async function POST(request: NextRequest) {
       identifier: newEmail,
       email: newEmail,
       name: user.name,
-      subject: "Confirma tu nuevo email de Citapp",
+      subject: "Confirma tu nuevo email de Citalo",
       title: "Confirma tu email",
       intro: "Usa este codigo para activar tu cuenta con el email correcto.",
     });
@@ -68,3 +68,4 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "No se pudo cambiar el email." }, { status: 500 });
   }
 }
+

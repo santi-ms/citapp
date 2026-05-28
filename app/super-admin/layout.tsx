@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import { MainShell } from "@/components/layout/MainShell";
 import { LayoutDashboard, Building2, Users } from "lucide-react";
 
 export default function SuperAdminLayout({ children }: { children: ReactNode }) {
   return (
     <MainShell
-      appLabel="Citapp"
+      appLabel="Citalo"
       minimalHeader={true}
       navItems={[
         { label: "Dashboard", href: "/super-admin/dashboard", icon: <LayoutDashboard className="h-5 w-5" /> },
@@ -17,3 +17,4 @@ export default function SuperAdminLayout({ children }: { children: ReactNode }) 
     </MainShell>
   );
 }
+

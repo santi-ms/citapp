@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@/lib/email/resend";
 
 export function normalizeEmail(email: string) {
@@ -19,7 +19,7 @@ export async function createAndSendVerificationCode({
   name,
   subject,
   title = "Verifica tu cuenta",
-  intro = "Usa este codigo para confirmar tu email en Citapp.",
+  intro = "Usa este codigo para confirmar tu email en Citalo.",
 }: {
   identifier: string;
   email: string;
@@ -41,12 +41,12 @@ export async function createAndSendVerificationCode({
     subject,
     html: `<!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Citapp</title></head>
+<head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Citalo</title></head>
 <body style="margin:0;padding:0;background:#F5F5FA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:40px 16px;">
 <table width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;">
   <tr><td align="center" style="padding-bottom:20px;">
-    <span style="background:#2563EB;border-radius:10px;padding:8px 16px;color:#fff;font-size:16px;font-weight:700;">Citapp</span>
+    <span style="background:#2563EB;border-radius:10px;padding:8px 16px;color:#fff;font-size:16px;font-weight:700;">Citalo</span>
   </td></tr>
   <tr><td style="background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.07);">
     <table width="100%" cellpadding="0" cellspacing="0"><tr>
@@ -75,3 +75,4 @@ export async function createAndSendVerificationCode({
 
   return { code, expires };
 }
+

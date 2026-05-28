@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+﻿import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import {
@@ -49,7 +49,7 @@ async function resolveBusinessForSession(sessionUser: { id?: string; role?: stri
 
 function assistantSystemPrompt(businessName: string, role?: string) {
   return [
-    `Sos Citbot, el asistente interno PRO de Citapp para el negocio "${businessName}".`,
+    `Sos Citalobot, el asistente interno PRO de Citalo para el negocio "${businessName}".`,
     "Respondé siempre en español rioplatense, claro y operativo.",
     "Tu usuario es dueño o staff del negocio; no sos un bot público para clientes.",
     "Usá herramientas para datos reales antes de afirmar agenda, métricas, servicios o clientes.",
@@ -90,7 +90,7 @@ async function getOrCreateConversation(conversationId: string | null, businessId
 
 async function callOpenAI(messages: ChatMessage[], tools = assistantToolDefinitions) {
   if (!process.env.OPENAI_API_KEY) {
-    throw new Error("Citbot no está configurado: falta OPENAI_API_KEY.");
+    throw new Error("Citalobot no está configurado: falta OPENAI_API_KEY.");
   }
 
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
@@ -110,7 +110,7 @@ async function callOpenAI(messages: ChatMessage[], tools = assistantToolDefiniti
 
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(data.error?.message ?? "Citbot no pudo contactar el modelo.");
+    throw new Error(data.error?.message ?? "Citalobot no pudo contactar el modelo.");
   }
   return data.choices?.[0]?.message as { content?: string; tool_calls?: ToolCall[] };
 }
@@ -119,7 +119,7 @@ function parseToolArguments(toolCall: ToolCall) {
   try {
     return JSON.parse(toolCall.function.arguments || "{}");
   } catch {
-    throw new Error("Citbot generó argumentos inválidos para la acción.");
+    throw new Error("Citalobot generó argumentos inválidos para la acción.");
   }
 }
 
@@ -138,7 +138,7 @@ export async function POST(request: NextRequest) {
     const business = await resolveBusinessForSession(user);
     if (!user.id || !business) return NextResponse.json({ error: "Sin negocio asignado" }, { status: 403 });
     if (business.plan !== "PRO") {
-      return NextResponse.json({ error: "Citbot está disponible solo para negocios PRO." }, { status: 403 });
+      return NextResponse.json({ error: "Citalobot está disponible solo para negocios PRO." }, { status: 403 });
     }
 
     const monthlyLimit = parseInt(process.env.ASSISTANT_MONTHLY_LIMIT_PRO ?? "1000", 10);
@@ -146,7 +146,7 @@ export async function POST(request: NextRequest) {
       where: { businessId_month: { businessId: business.id, month: monthKey() } },
     });
     if ((usage?.messageCount ?? 0) >= monthlyLimit) {
-      return NextResponse.json({ error: "Citbot alcanzó el límite mensual del negocio." }, { status: 429 });
+      return NextResponse.json({ error: "Citalobot alcanzó el límite mensual del negocio." }, { status: 429 });
     }
 
     const body = await request.json();
@@ -243,7 +243,8 @@ export async function POST(request: NextRequest) {
     });
     return NextResponse.json({ conversationId: conversation.id, message: content });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Error en Citbot";
+    const message = error instanceof Error ? error.message : "Error en Citalobot";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }
+
