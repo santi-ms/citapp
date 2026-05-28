@@ -1,0 +1,385 @@
+// Schema de base de datos para Reservly - plataforma SaaS de reservas multi-tenant
+// PostgreSQL + Prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ─────────────────────────────────────────
+// ENUMS
+// ─────────────────────────────────────────
+
+enum UserRole {
+  SUPER_ADMIN
+  BUSINESS_OWNER
+  STAFF
+  USER
+}
+
+enum BusinessStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum BusinessReviewStatus {
+  VISIBLE
+  HIDDEN
+}
+
+enum PlanType {
+  FREE
+  PRO
+}
+
+enum StaffRole {
+  OWNER
+  STAFF
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+  REJECTED
+}
+
+enum NotificationChannel {
+  EMAIL
+  SMS
+}
+
+enum NotificationType {
+  BOOKING_CONFIRMATION
+  BOOKING_REMINDER
+  BOOKING_CANCELLATION
+  BOOKING_RESCHEDULED
+}
+
+// ─────────────────────────────────────────
+// BUSINESS (tenant)
+// ─────────────────────────────────────────
+
+model Business {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique // reservly.com/reservar/[slug]
+  description String?
+  logo        String?
+  phone       String?
+  address     String?
+  lat         Float?
+  lng         Float?
+  status      BusinessStatus @default(ACTIVE)
+  plan        PlanType       @default(FREE)
+  timezone    String         @default("America/Argentina/Buenos_Aires")
+  mpSubscriptionId        String?
+  subscriptionEndDate     DateTime?
+  cancelRescheduleHours   Int       @default(2)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  ownerId        String        @unique
+  owner          User          @relation("BusinessOwner", fields: [ownerId], references: [id])
+  staff          BusinessStaff[]
+  services       Service[]
+  availabilities Availability[]
+  bookings       Booking[]
+  notifications  Notification[]
+  images         BusinessImage[]
+  reviews        BusinessReview[]
+  assistantConversations AssistantConversation[]
+  assistantUsage AssistantUsage[]
+}
+
+// ─────────────────────────────────────────
+// BUSINESS GALLERY IMAGES
+// ─────────────────────────────────────────
+
+model BusinessImage {
+  id         String   @id @default(cuid())
+  url        String
+  order      Int      @default(0)
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@index([businessId])
+}
+
+// ─────────────────────────────────────────
+// BUSINESS REVIEWS
+// ─────────────────────────────────────────
+
+model BusinessReview {
+  id         String               @id @default(cuid())
+  businessId String
+  business   Business             @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  rating     Int
+  authorName String?
+  comment    String?
+  status     BusinessReviewStatus @default(VISIBLE)
+  ipHash     String
+  createdAt  DateTime             @default(now())
+  updatedAt  DateTime             @updatedAt
+
+  @@index([businessId, status, createdAt])
+  @@index([businessId, ipHash, createdAt])
+}
+
+// ─────────────────────────────────────────
+// BUSINESS STAFF
+// ─────────────────────────────────────────
+
+model BusinessStaff {
+  id         String    @id @default(cuid())
+  businessId String
+  business   Business  @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       StaffRole @default(STAFF)
+  createdAt  DateTime  @default(now())
+
+  availabilities Availability[]
+
+  @@unique([businessId, userId])
+}
+
+// ─────────────────────────────────────────
+// USER
+// ─────────────────────────────────────────
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          UserRole  @default(USER)
+  phone         String?
+  timezone      String?   @default("UTC")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  ownedBusiness         Business?            @relation("BusinessOwner")
+  staffMemberships      BusinessStaff[]
+  bookingsAsClient      Booking[]            @relation("ClientBookings")
+  bookingsAsStaff       Booking[]            @relation("StaffBookings")
+  notifications         Notification[]
+  assistantConversations AssistantConversation[]
+  assistantMessages      AssistantMessage[]
+  accounts              Account[]
+  sessions              Session[]
+  passwordResetTokens   PasswordResetToken[]
+}
+
+// ─────────────────────────────────────────
+// SERVICE (pertenece al negocio)
+// ─────────────────────────────────────────
+
+model Service {
+  id              String   @id @default(cuid())
+  name            String
+  description     String?
+  durationMinutes Int
+  priceCents      Int
+  currency        String   @default("ARS")
+  image           String?
+  isActive        Boolean  @default(true)
+  bufferBeforeMinutes Int  @default(0)
+  bufferAfterMinutes  Int  @default(0)
+  businessId      String
+  business        Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  bookings        Booking[]
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([businessId, isActive])
+}
+
+// ─────────────────────────────────────────
+// AVAILABILITY (por staff dentro de un negocio)
+// ─────────────────────────────────────────
+
+model Availability {
+  id          String        @id @default(cuid())
+  businessId  String
+  business    Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  staffId     String
+  staffMember BusinessStaff @relation(fields: [staffId], references: [id], onDelete: Cascade)
+  dayOfWeek   Int?          // 0=domingo, 6=sábado
+  date        DateTime?     @db.Date
+  startTime   String        // "09:00"
+  endTime     String        // "18:00"
+  isRecurring Boolean       @default(true)
+  isActive    Boolean       @default(true)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([businessId, dayOfWeek])
+  @@index([staffId])
+}
+
+// ─────────────────────────────────────────
+// BOOKING
+// ─────────────────────────────────────────
+
+model Booking {
+  id         String        @id @default(cuid())
+  businessId String
+  business   Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  clientId   String?
+  client     User?         @relation("ClientBookings", fields: [clientId], references: [id], onDelete: SetNull)
+  staffId    String
+  staff      User          @relation("StaffBookings", fields: [staffId], references: [id], onDelete: Cascade)
+  serviceId  String
+  service    Service       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  startTime  DateTime
+  endTime    DateTime
+  serviceNameSnapshot String?
+  serviceDurationMinutesSnapshot Int?
+  servicePriceCentsSnapshot Int?
+  serviceCurrencySnapshot String?
+  businessTimezone String @default("America/Argentina/Buenos_Aires")
+  status     BookingStatus @default(PENDING)
+  notes      String?
+  guestName  String?
+  guestPhone String?
+  guestEmail String?
+  reminderSentAt   DateTime?
+  reminder2hSentAt DateTime?
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  notifications Notification[]
+
+  @@index([businessId, startTime])
+  @@index([businessId, status, startTime])
+  @@index([staffId, startTime, endTime])
+  @@index([staffId, status, startTime, endTime])
+  @@index([clientId, startTime])
+}
+
+// ─────────────────────────────────────────
+// NOTIFICATION
+// ─────────────────────────────────────────
+
+model Notification {
+  id         String              @id @default(cuid())
+  businessId String?
+  business   Business?           @relation(fields: [businessId], references: [id], onDelete: SetNull)
+  userId     String?
+  user       User?               @relation(fields: [userId], references: [id], onDelete: SetNull)
+  bookingId  String?
+  booking    Booking?            @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  channel    NotificationChannel
+  type       NotificationType
+  to         String
+  subject    String?
+  message    String?
+  sentAt     DateTime?
+  error      String?
+  createdAt  DateTime            @default(now())
+
+  @@index([bookingId])
+  @@index([userId])
+  @@index([businessId])
+}
+
+model AssistantConversation {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  messages AssistantMessage[]
+
+  @@index([businessId, updatedAt])
+  @@index([userId, updatedAt])
+}
+
+model AssistantMessage {
+  id             String                @id @default(cuid())
+  conversationId String
+  conversation   AssistantConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  userId         String?
+  user           User?                 @relation(fields: [userId], references: [id], onDelete: SetNull)
+  role           String
+  content        String
+  toolName       String?
+  createdAt      DateTime              @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+model AssistantUsage {
+  id          String   @id @default(cuid())
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  month       String
+  messageCount Int     @default(0)
+  actionCount  Int     @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([businessId, month])
+}
+
+// ─────────────────────────────────────────
+// NEXTAUTH
+// ─────────────────────────────────────────
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  expires   DateTime
+  used      Boolean  @default(false)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}

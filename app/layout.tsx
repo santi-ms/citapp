@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import "../styles/globals.css";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { SessionProvider } from "@/components/providers/SessionProvider";
+import { PostHogProvider } from "@/components/providers/PostHogProvider";
+
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: {
+    default: "Citapp — Sistema de turnos online",
+    template: "%s | Citapp",
+  },
+  description:
+    "Citapp: gestioná tu agenda online y recibí reservas 24/7. Sistema de turnos para peluquerías, psicólogos, nutricionistas y más. Gratis hasta 10 turnos/mes.",
+  keywords: [
+    "sistema de turnos online",
+    "agenda online",
+    "reservas online",
+    "gestión de turnos",
+    "software de reservas",
+    "turnos online Argentina",
+  ],
+  metadataBase: new URL("https://citapp.io"),
+  verification: {
+    google: "C-O3WmRZILMrzD64mTODBygLsvSDoklGUYm_5buu24g",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "Citapp — Sistema de turnos online",
+    description:
+      "Tus clientes reservan 24/7 desde su celular. Vos controlás todo desde un panel simple y profesional.",
+    siteName: "Citapp",
+    locale: "es_AR",
+    type: "website",
+    url: "https://citapp.io",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Citapp — Sistema de turnos online",
+    description:
+      "Recibí reservas 24/7 sin llamadas ni WhatsApp. Sistema de turnos online para profesionales y negocios.",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="es" className={`${inter.variable} ${jakarta.variable}`}>
+      <body className="min-h-screen bg-background font-sans text-text antialiased">
+        <SessionProvider>
+          <PostHogProvider>{children}</PostHogProvider>
+        </SessionProvider>
+      </body>
+    </html>
+  );
+}
+
