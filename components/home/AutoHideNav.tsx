@@ -66,8 +66,8 @@ export function AutoHideNav() {
             <Image
               src="/LogoCitapp.png"
               alt="Citapp"
-              width={scrolled ? 88 : 96}
-              height={scrolled ? 30 : 34}
+              width={scrolled ? 120 : 132}
+              height={scrolled ? 40 : 44}
               className="object-contain transition-all duration-500"
             />
           </Link>
