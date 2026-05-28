@@ -1,0 +1,410 @@
+Proyecto: Plataforma web de gestión de turnos y reservas para profesionales y negocios de servicios (médicos, peluquerías, psicólogos, estudios, etc.).
+
+Objetivo general
+----------------
+Construir una aplicación web donde:
+- Los clientes puedan registrarse, ver disponibilidad en un calendario visual y reservar/modificar/cancelar turnos.
+- Los profesionales/negocios gestionen su agenda (disponibilidad, servicios, turnos) desde un panel de administración.
+
+Stack tecnológico
+-----------------
+- Framework frontend/backend: Next.js 14 (App Router) con TypeScript.
+- Base de datos: PostgreSQL con Prisma ORM.
+- Estilos: Tailwind CSS (mobile-first).
+- Autenticación: NextAuth.js (con roles CLIENT / PROFESSIONAL / ADMIN).
+- Emails: Resend (o Nodemailer como alternativa).
+- Deploy: Vercel.
+
+Principales funcionalidades
+---------------------------
+Para el cliente (usuario final):
+- Registro e inicio de sesión.
+- Ver disponibilidad de turnos en un calendario visual.
+- Reservar, modificar y cancelar turnos.
+- Recibir confirmación y recordatorio por email (y a futuro SMS).
+
+Para el profesional / negocio (panel de administración):
+- Dashboard con resumen del día y próximos turnos.
+- Gestión de disponibilidad horaria (días, horarios, excepciones/festivos).
+- Calendario visual con todos los turnos (tipo Google Calendar).
+- Confirmación, rechazo o cancelación de turnos.
+- Notificaciones automáticas al cliente por email (y a futuro SMS).
+- Historial de turnos por cliente y notas internas.
+
+admin@turnos.com / [ver seed.ts] → panel admin (/admin/dashboard)
+usuario@turnos.com / [ver seed.ts] → cliente (/dashboard)
+
+Modelos principales de base de datos (Prisma / PostgreSQL)
+----------------------------------------------------------
+User:
+- Representa tanto clientes como profesionales y admins.
+- Campos clave:
+  - id (cuid), name, email, emailVerified, image.
+  - role (enum: CLIENT, PROFESSIONAL, ADMIN).
+  - businessName, phone, timezone (relevantes para profesionales).
+- Relaciones:
+  - services (servicios del profesional).
+  - availabilities (bloques de disponibilidad).
+  - bookingsAsClient (reservas del usuario como cliente).
+  - bookingsAsProfessional (reservas del usuario como profesional).
+  - notifications (log de notificaciones enviadas).
+
+Service:
+- Servicio ofrecido por un profesional.
+- Campos:
+  - id, name, description, durationMinutes, priceCents, currency.
+  - professionalId (User con rol PROFESSIONAL).
+- Relación:
+  - bookings (reservas de este servicio).
+
+Availability:
+- Representa bloques de disponibilidad del profesional.
+- Permite manejar recurrencia (por día de la semana) y fechas específicas.
+- Campos:
+  - id, professionalId.
+  - dayOfWeek (0–6, domingo a sábado) para recurrencia semanal opcional.
+  - date para disponibilidad específica de un día concreto.
+  - startTime, endTime (strings tipo "09:00").
+  - isRecurring (boolean, por defecto true).
+  - isActive (boolean, por defecto true).
+
+Booking:
+- Reserva de un turno concreto.
+- Campos:
+  - id, clientId, professionalId, serviceId.
+  - startTime, endTime (DateTime).
+  - status (enum: PENDING, CONFIRMED, CANCELLED, REJECTED).
+  - notes (texto opcional para notas internas).
+  - reminderSentAt (DateTime opcional para registrar recordatorios).
+- Índices para:
+  - Búsqueda rápida por profesionalId + rango de fechas.
+  - Búsqueda por clientId + rango de fechas.
+
+Notification:
+- Log de notificaciones enviadas o intentadas.
+- Campos:
+  - id, userId (opcional), bookingId (opcional).
+  - channel (enum: EMAIL, SMS).
+  - type (enum: BOOKING_CONFIRMATION, BOOKING_REMINDER, BOOKING_CANCELLATION, BOOKING_RESCHEDULED).
+  - to (email o teléfono), subject, message.
+  - sentAt, error (mensaje de error si falló el envío).
+
+Modelos de NextAuth:
+- Account, Session, VerificationToken (plantilla estándar de Prisma + NextAuth).
+
+Arquitectura y estructura de carpetas (resumen conceptual)
+----------------------------------------------------------
+Estructura propuesta (a alto nivel, usando Next.js App Router):
+
+app/
+  (marketing)/page.tsx         -> Landing pública.
+  (auth)/login/page.tsx       -> Login.
+  (auth)/register/page.tsx    -> Registro.
+
+  (client)/layout.tsx         -> Layout del cliente.
+  (client)/book/page.tsx      -> Flujo de reserva (wizard).
+  (client)/bookings/page.tsx  -> Listado de reservas del cliente.
+
+  (admin)/layout.tsx          -> Layout del profesional/negocio.
+  (admin)/dashboard/page.tsx  -> Resumen del día y próximos turnos.
+  (admin)/calendar/page.tsx   -> Calendario tipo Google Calendar.
+  (admin)/services/page.tsx   -> Gestión de servicios.
+  (admin)/availability/page.tsx -> Gestión de disponibilidad.
+
+  api/auth/[...nextauth]/route.ts -> NextAuth.
+  api/bookings/route.ts           -> POST crear reserva.
+  api/bookings/[id]/route.ts      -> PATCH/DELETE actualizar/cancelar reserva.
+  api/availability/route.ts       -> GET obtener disponibilidad (slots).
+
+components/
+  ui/                             -> Botones, inputs, modales, etc.
+  calendar/AvailabilityCalendar.tsx -> Componente de calendario visual para slots.
+  booking/                        -> Pasos del wizard de reserva:
+    BookingWizard.tsx
+    ServiceStep.tsx
+    DateStep.tsx
+    TimeStep.tsx
+    ConfirmStep.tsx
+  dashboard/                      -> Componentes para estadísticas/resumen.
+
+lib/
+  prisma.ts                       -> Cliente Prisma (singleton).
+  auth.ts                         -> Configuración NextAuth + helpers de sesión.
+  booking.ts                      -> Lógica de negocio de reservas (dominio).
+  bookingActions.ts               -> Server actions para crear/actualizar/cancelar reservas.
+  availability.ts                 -> Cálculo de slots de disponibilidad.
+  email/
+    resend.ts                     -> Cliente Resend.
+    bookingEmails.ts              -> Funciones para emails de reserva (confirmación, etc.).
+  validation/
+    bookingSchemas.ts             -> Esquemas Zod para validar inputs de reserva.
+    authSchemas.ts                -> Esquemas Zod para login/registro.
+
+Prácticas clave:
+- Separación entre:
+  - UI (app/ + components/).
+  - Dominio (lib/booking.ts, lib/availability.ts).
+  - Infraestructura (lib/prisma.ts, lib/email, NextAuth).
+- Uso de server actions o route handlers para lógica sensible.
+- Validación de datos con Zod antes de llegar a Prisma.
+
+Lógica de disponibilidad (resumen)
+----------------------------------
+Objetivo: dado un profesional, un servicio y un rango de fechas, generar una lista de días con slots horarios disponibles.
+
+Pasos básicos (en lib/availability.ts):
+1. Recibir parámetros:
+   - professionalId.
+   - serviceId.
+   - from, to (rango de fechas).
+   - timezone (ej. del profesional).
+2. Leer:
+   - Servicio (para obtener durationMinutes).
+   - Availabilities del profesional en ese rango (recurrencias y fechas específicas).
+   - Bookings existentes para ese profesional en el rango (PENDING y CONFIRMED).
+3. Para cada día del rango:
+   - Determinar qué bloques de Availability aplican (recurrencias y excepciones).
+   - Generar slots de horarios usando la duración del servicio (ej. cada 30 minutos).
+   - Marcar como no disponibles los slots que se solapan con reservas existentes.
+4. Devolver al frontend una estructura del tipo:
+   - days: [
+       { date: "YYYY-MM-DD", slots: [{ start: "HH:mm", end: "HH:mm", available: true/false }, ...] },
+       ...
+     ].
+5. El componente AvailabilityCalendar se limita a renderizar y permitir seleccionar un slot, no recalcula disponibilidad.
+
+Flujo completo de reserva (cliente final)
+----------------------------------------
+Ruta principal: /app/(client)/book/page.tsx con un wizard de pasos.
+
+Pasos:
+1) Selección de servicio:
+   - Mostrar lista de servicios del profesional (ServiceStep).
+   - Al seleccionar un servicio, guardar en estado del wizard.
+
+2) Selección de fecha:
+   - Datepicker o selector de días (DateStep).
+   - Limitar a próximos N días (ej. 30).
+   - Al elegir una fecha o rango, se prepara la consulta de disponibilidad.
+
+3) Selección de horario:
+   - Llamar al endpoint /api/availability (o a una server action) para obtener slots.
+   - Mostrar los slots con AvailabilityCalendar (TimeStep).
+   - Al seleccionar un slot, pasar al siguiente paso.
+
+4) Confirmación:
+   - Mostrar resumen: servicio, profesional, fecha y hora.
+   - Botón "Confirmar reserva" que llama a una server action o POST /api/bookings.
+   - Manejo de estados de loading y error.
+   - Si todo va bien, crear el Booking con status CONFIRMED (o PENDING según modelo de negocio).
+   - Enviar email de confirmación al cliente con Resend.
+
+5) Resultado:
+   - Pantalla de éxito: mensaje de "Reserva creada" y enlace a ver los turnos del cliente.
+
+Panel de administración (profesional/negocio)
+---------------------------------------------
+Dashboard:
+- Mostrar estadísticas del día: total de turnos de hoy, próximos turnos, cancelaciones.
+- Lista de próximos turnos con acciones rápidas (confirmar/cancelar).
+
+Calendario (tipo Google Calendar):
+- Vista día/semana con los turnos del profesional.
+- Posibilidad de ver detalles de una reserva y cambiar estado (CONFIRMED, CANCELLED, REJECTED).
+
+Gestión de servicios:
+- CRUD de Service (crear, editar, eliminar).
+- Campos: name, description, durationMinutes, priceCents, currency.
+
+Gestión de disponibilidad:
+- CRUD de Availability para crear:
+  - Bloques recurrentes por día de la semana (ej. lunes a viernes 9-13, 15-19).
+  - Excepciones o días especiales (vacaciones, festivos, ausencias).
+
+Historial de turnos por cliente:
+- Vista en ficha del cliente, mostrando Bookings pasados y futuros, con opciones de notas.
+
+Notificaciones (Email / futuro SMS)
+-----------------------------------
+Confirmación de reserva:
+- Se envía al crear Booking en estado CONFIRMED (o al cambiar de PENDING a CONFIRMED).
+- Se registra en la tabla Notification con tipo BOOKING_CONFIRMATION y canal EMAIL.
+
+Recordatorios:
+- Se planea un job o proceso externo para:
+  - Buscar reservas próximas (ej. dentro de 24h).
+  - Enviar email y registrar Notification con tipo BOOKING_REMINDER.
+  - Guardar reminderSentAt en Booking.
+
+Cancelación / Reprogramación:
+- Cuando cambia el estado de Booking a CANCELLED o se modifica horario:
+  - Registrar Notification correspondiente y enviar email al cliente.
+
+Buenas prácticas generales
+--------------------------
+- Manejo de errores:
+  - En el backend: mensajes claros, logging de errores críticos, siempre validar inputs.
+  - En el frontend: mostrar toasts o mensajes visibles al usuario y estados de retry cuando sea razonable.
+
+- Loading states:
+  - Botones deshabilitados y texto de "Cargando..." mientras se envían formularios.
+  - Skeletons o placeholders en listados y calendario.
+
+- Seguridad y roles:
+  - Usar NextAuth con roles:
+    - CLIENT: puede ver y gestionar solo sus propias reservas.
+    - PROFESSIONAL / ADMIN: puede gestionar servicios, disponibilidad y reservas de su negocio.
+  - Proteger rutas del App Router (layouts server-side) comprobando la sesión y el rol.
+
+- Diseño mobile-first con Tailwind:
+  - Una columna en móviles y pasar a 2–3 columnas en pantallas grandes.
+  - Evitar tablas grandes en mobile; preferir tarjetas.
+  - Asegurar que botones y slots son fácilmente tocables.
+
+Roadmap resumido
+----------------
+Fase 1: Infraestructura
+- Crear proyecto Next.js 14 con TypeScript y Tailwind.
+- Configurar Prisma + PostgreSQL.
+- Definir modelos en schema.prisma y ejecutar migraciones.
+- Configurar NextAuth + modelos de autenticación.
+- Configurar envío de emails con Resend.
+
+Fase 2: Autenticación y roles
+- Implementar formularios de registro y login.
+- Soportar roles CLIENT y PROFESSIONAL.
+- Proteger rutas de cliente y admin según rol.
+
+Fase 3: Dominio de reservas
+- Implementar modelos y lógica de Service, Availability, Booking.
+- Implementar endpoint/server action de disponibilidad (lib/availability.ts + /api/availability).
+
+Fase 4: Flujo de reserva (cliente)
+- Implementar wizard de reserva (Service -> Date -> Time -> Confirm).
+- Conectar el wizard con la lógica de disponibilidad y con createBooking.
+- Enviar email de confirmación de reserva.
+
+Fase 5: Panel de administración
+- Dashboard con métricas básicas y próximos turnos.
+- Calendario visual de reservas.
+- CRUD de servicios y disponibilidad.
+
+Fase 6: Notificaciones avanzadas
+- Implementar recordatorios automáticos antes del turno.
+- Implementar notificaciones de cancelación/reprogramación.
+
+Fase 7: Pulido y despliegue
+- Mejorar la UX/UI, accesibilidad y validaciones.
+- Añadir tests básicos (unitarios y de integración).
+- Deploy estable en Vercel y conexión a base de datos en la nube.
+
+Log de cambios en implementación
+--------------------------------
+- [Inicial] Creado archivo tailwind.config.ts con paleta de colores basada en la referencia visual (primario naranja #FF5A3C, fondos claros, estados success/warning/danger, sombras y radios redondeados).
+- [Inicial] Creado helper lib/utils.ts con función cn para combinar clases Tailwind (similar a shadcn/ui).
+- [Inicial] Creado componente components/ui/button.tsx con estilo de botón principal naranja redondeado y variante ghost.
+- [Inicial] Creado componente components/ui/sheet.tsx como implementación sencilla de drawer para menú lateral en mobile.
+- [Inicial] Creado layout components/layout/MainShell.tsx con sidebar fijo en desktop (260px), header sticky y menú hamburguesa en mobile.
+- [Inicial] Creado layout app/(admin)/layout.tsx que envuelve las páginas de admin dentro de MainShell.
+- [Infraestructura] Creado package.json con scripts básicos de Next (dev/build/start/lint) y dependencias principales (next 14, react 18, tailwind, prisma, next-auth, typescript).
+- [Infraestructura] Creado next.config.mjs activando App Router.
+- [Infraestructura] Creado tsconfig.json con paths "@/*" y configuración estricta razonable para TypeScript en Next 14.
+- [Infraestructura] Creado postcss.config.mjs con tailwindcss y autoprefixer.
+- [Layout raíz] Creado app/layout.tsx que aplica globals.css, mantiene html lang="es" y configura metadatos básicos de la app.
+- [Landing temporal] Creado app/page.tsx como pantalla de bienvenida simple mientras se implementan dashboard y vistas de reserva.
+- [Estilos globales] Creado styles/globals.css con importación de Tailwind (@tailwind base/components/utilities) y aplicación de colores base al body.
+- [Tailwind] Actualizada la ruta de content en tailwind.config.ts para que apunte a app y components (estructura actual del proyecto).
+- [Dashboard admin] Creado components/dashboard/AdminDashboard.tsx con:
+  - Tarjetas de resumen (bookings totales, pendientes, nuevos clientes) usando la paleta definida.
+  - Calendario semanal simplificado (vista de 7 días, con bloques visuales de actividad).
+  - Lista de turnos del día con tabla en desktop y cards en mobile (misma información: invitado, servicio, fecha/hora, estado, monto).
+- [Dashboard admin] Creado app/(admin)/page.tsx que renderiza el componente AdminDashboard dentro del layout MainShell.
+- [Cliente - layout] Creado app/(client)/layout.tsx que reutiliza MainShell con título "My Bookings" para vistas del cliente.
+- [Cliente - reserva] Creado components/booking/ClientBookingPage.tsx con:
+  - Diseño desktop de dos columnas (panel de servicios a la izquierda, fecha/horario a la derecha).
+  - Stepper simplificado en mobile (Service -> Date -> Time).
+  - Modal de confirmación con resumen (servicio, fecha, hora, precio) y estados de loading en el botón de confirmación.
+  - Uso de datos de ejemplo (servicios y horarios) a la espera de conectar con backend real.
+- [Cliente - ruta reserva] Creado app/(client)/book/page.tsx que renderiza ClientBookingPage como página principal de reserva para el usuario final.
+- [Layout raíz] Corregido import de estilos en app/layout.tsx a "../styles/globals.css".
+- [Base de datos] Creado prisma/schema.prisma con modelos User, Service, Availability, Booking, Notification; enums UserRole, BookingStatus, NotificationChannel, NotificationType; modelos NextAuth (Account, Session, VerificationToken). Índices en Booking.
+- [Base de datos] Creado lib/prisma.ts (singleton PrismaClient) y .env.example con DATABASE_URL.
+- [Backend] Creado lib/availability.ts (getAvailabilitySlots) y lib/bookingActions.ts (createBooking con validación de solapamientos y registro de Notification).
+- [API] Creados GET /api/availability, POST /api/bookings, GET /api/services, GET /api/demo-client.
+- [Seed] Creado prisma/seed.ts (profesional, cliente, 3 servicios, disponibilidad lun-vie); prisma.seed en package.json; dependencia dev tsx.
+- [Cliente] ClientBookingPage conectado a APIs: servicios, disponibilidad y reserva real; loading/error; pantalla de éxito.
+- [Package] Corregido package.json (línea final).
+- [Rutas] Dashboard admin movido a /dashboard (creado app/(admin)/dashboard/page.tsx, eliminado app/(admin)/page.tsx). next.config.mjs sin experimental.appDir. Rutas API con dynamic = "force-dynamic" para evitar prerender sin DATABASE_URL.
+- [Landing] Añadidos enlaces en app/page.tsx a /dashboard y /book. README actualizado con rutas /dashboard y /book.
+- [API] GET /api/bookings con filtros professionalId, clientId, date, from, to. GET /api/demo-professional para primer profesional.
+- [Dashboard] AdminDashboard consume datos reales: tarjetas (turnos hoy, confirmados, pendientes), calendario semanal con conteos, tabla de turnos del día.
+- [Cliente] Página /bookings (ClientBookingsList): próximas reservas e historial; usa session si hay login, si no demo-client.
+- [Auth] NextAuth v5 con Credentials, Prisma adapter, JWT. Campo password en User (bcrypt). lib/auth.ts, app/api/auth/[...nextauth], app/api/auth/register. Páginas /login y /register.
+- [Auth] SessionProvider en layout. ClientBookingPage y ClientBookingsList usan session para clientId cuando hay sesión. Seed actualiza contraseñas (demo123).
+- [Auth refactor] Roles ADMIN/USER (enum UserRole). Seed admin@turnos.com / Admin1234! (ADMIN) y usuario@turnos.com / Demo1234! (USER).
+- [Auth refactor] NextAuth redirect por rol: ADMIN→/admin/dashboard, USER→callbackUrl o /dashboard.
+- [Auth refactor] Middleware: /admin/* solo ADMIN, /dashboard/* y /reservar/* requieren sesión. Rutas públicas: /, /login, /registro.
+- [Auth refactor] Página /registro (no /register): solo USER, nombre/email/password/confirmar password, validación zod.
+- [Auth refactor] Sin enlaces visibles a /admin. Rutas: /admin/dashboard, /dashboard (mis reservas), /reservar (reservar turno).
+- [UX] Separado sidebar según rol: MainShell ahora recibe navItems/appSubtitle. Layouts de USER (/dashboard y /reservar) ya no muestran navegación de admin ni texto \"Admin Portal\". Layout de ADMIN mantiene navegación solo dentro de /admin.
+- [Fix] postcss.config.mjs reemplazado por postcss.config.js (CommonJS) para que Tailwind CSS compile correctamente con Next.js 14.
+- [Fix] Eliminado .env.example para evitar confusión con .env real. El .env real está gitignoreado (color gris en VSCode = correcto).
+- [Email] Configurado Resend con API key propia. Dominio kodo-labs.com verificado en Resend con registros DNS en Namecheap (DKIM TXT, SPF TXT, MX en subdominio send). Remitente: noreply@kodo-labs.com. Emails de confirmación y cancelación de reservas funcionando correctamente.
+- [SaaS refactor] Arquitectura rediseñada de single-tenant a multi-tenant SaaS (plataforma Reservly):
+  - Nuevos roles: SUPER_ADMIN (dueño plataforma), BUSINESS_OWNER (dueño negocio), STAFF (empleado), USER (cliente).
+  - Nuevo modelo Business: id, name, slug (único, usado en URL /reservar/[slug]), description, logo, phone, address, status (ACTIVE/INACTIVE/SUSPENDED), plan (FREE/BASIC/PRO), ownerId.
+  - Nuevo modelo BusinessStaff: relación many-to-many entre Business y User con rol OWNER o STAFF. Incluye availabilities propias.
+  - Nuevo enum StaffRole (OWNER/STAFF), BusinessStatus (ACTIVE/INACTIVE/SUSPENDED), PlanType (FREE/BASIC/PRO).
+  - Service, Availability, Booking, Notification ahora tienen businessId (todos los datos pertenecen a un negocio específico).
+  - Availability ahora tiene staffId → BusinessStaff (disponibilidad por miembro del staff).
+  - Booking ahora tiene staffId → User (empleado asignado a la reserva).
+- [SaaS refactor] auth.ts actualizado: al autenticar incluye businessId y businessSlug en el JWT/sesión según rol (BUSINESS_OWNER lee ownedBusiness, STAFF lee staffMemberships[0]).
+- [SaaS refactor] middleware.ts actualizado: /super-admin/* solo SUPER_ADMIN, /admin/* solo BUSINESS_OWNER y STAFF, /dashboard y /mis-reservas y /perfil solo USER. Función getDashboardByRole redirige según rol.
+- [SaaS refactor] login/page.tsx actualizado: redirección post-login según rol (SUPER_ADMIN→/super-admin/dashboard, BUSINESS_OWNER/STAFF→/admin/dashboard, USER→/dashboard).
+- [Super Admin panel] Creado app/super-admin/layout.tsx con MainShell (label Reservly, ítems: Dashboard, Negocios, Usuarios).
+- [Super Admin panel] Creado app/super-admin/dashboard/page.tsx: métricas generales (total negocios, activos, reservas totales, clientes registrados) + lista de negocios recientes con estado y plan.
+- [Super Admin panel] Creado app/super-admin/businesses/page.tsx: tabla de negocios con acciones activar/desactivar y eliminar. Modal para crear nuevo negocio (nombre, slug auto-generado, email/contraseña del owner, plan). Validación de slug y email únicos.
+- [Super Admin panel] Creado app/super-admin/users/page.tsx: tabla de todos los usuarios con rol, email y fecha de registro.
+- [Super Admin APIs] Creadas:
+  - GET/POST /api/super-admin/businesses (listar y crear negocio+owner en transacción).
+  - PATCH/DELETE /api/super-admin/businesses/[id] (cambiar status/plan, eliminar).
+  - GET /api/super-admin/metrics (estadísticas generales de plataforma).
+  - GET /api/super-admin/users (listar todos los usuarios).
+  - Todas protegidas con verificación de rol SUPER_ADMIN.
+- [Seed] prisma/seed.ts actualizado con nueva estructura: superadmin@reservly.com (SUPER_ADMIN), owner@demo-negocio.com (BUSINESS_OWNER) con Business "Demo Negocio" (slug: demo-negocio), staff@demo-negocio.com (STAFF), usuario@reservly.com (USER cliente). Servicios y disponibilidad asociados al Business.
+- [DB] Schema sincronizado con Supabase usando prisma db push (migrate dev no disponible por NODE_ENV no estándar en .env).
+- [Email bienvenida] Al crear un negocio desde el Super Admin panel, se envía automáticamente un email de bienvenida al owner con Resend (template sendBusinessWelcome en lib/email/templates.ts). La contraseña se comunica por separado (WhatsApp/etc.) para evitar spam.
+- [Email anti-spam] Eliminada la contraseña del cuerpo del email de bienvenida (era un trigger de spam). Dominio kodo-labs.com verificado con DKIM, SPF y DMARC en Namecheap. Variable RESEND_FROM_NAME para nombre visible del remitente.
+- [Página pública de reservas] Creado app/reservar/[slug]/page.tsx: wizard público completo (Servicio → Fecha/Hora → Confirmación → Éxito). Acceso sin login para navegar, login requerido para confirmar. Muestra info del negocio, servicios, slots disponibles.
+- [API pública negocios] Creado GET /api/businesses/[slug]: devuelve info del negocio (activo) y lista de staff, sin autenticación. Usado por la página pública de reservas.
+- [Panel staff] Creado app/admin/staff/page.tsx: listado de miembros del equipo con rol (Dueño/Staff), agregar empleado (modal con nombre/email/contraseña), eliminar (solo BUSINESS_OWNER puede eliminar, no puede eliminar al OWNER). Navegación "Equipo" agregada al layout de admin.
+- [API staff] Creados:
+  - GET /api/staff: lista el staff del negocio del usuario autenticado.
+  - POST /api/staff: agrega un usuario existente o crea uno nuevo como STAFF del negocio.
+  - DELETE /api/staff/[id]: elimina un miembro del equipo (protegido, no puede eliminar al OWNER).
+- [Deploy Vercel] App deployada en https://appreservas.vercel.app. Configuración:
+  - postinstall: prisma generate (para que Vercel genere el cliente en build).
+  - build: prisma generate && next build.
+  - next.config.mjs: typescript.ignoreBuildErrors y eslint.ignoreDuringBuilds (para builds en producción).
+  - Variables de entorno requeridas en Vercel: DATABASE_URL, AUTH_SECRET, NEXTAUTH_URL, RESEND_API_KEY, RESEND_FROM_EMAIL, RESEND_FROM_NAME.
+- [Fix auth producción] Eliminado PrismaAdapter de auth.ts. Con strategy: "jwt" y solo Credentials provider, el adapter no es necesario y causaba que el login se colgara en producción (intentaba crear registros de Account que conflictuaban con usuarios existentes).
+- [Panel cliente - dashboard] app/dashboard/page.tsx: stats (próximos, confirmados, total, cancelados), próximo turno destacado, acciones rápidas, últimas 4 reservas.
+- [Panel cliente - mis reservas] app/mis-reservas/page.tsx + components/booking/ClientBookingsList.tsx: lista de reservas próximas e historial. Cada reserva permite cancelar (con confirmación, mínimo 2hs de anticipación) y reprogramar (modal con selector de fecha/hora, llama a /api/availability). Corrección de tipos: usa staffId/businessId en lugar de professionalId.
+- [Panel cliente - perfil] app/perfil/page.tsx: ver y editar nombre/teléfono, cambiar contraseña con validación.
+- [Panel cliente - reservar] app/reservar/page.tsx reemplazado: ahora muestra negocios donde el usuario tiene historial de reservas (con link directo a /reservar/[slug]) y campo de búsqueda manual por slug.
+- [Fix reservar/[slug]] Creado app/reservar/[slug]/layout.tsx que anula el layout del parent, evitando que la página pública herede el nav shell del usuario.
+
+Credenciales actuales
+---------------------
+Ver prisma/seed.ts para credenciales actualizadas.
+Super Admin:  superadmin@reservly.com  → /super-admin/dashboard
+Owner:        owner@demo-negocio.com   → /admin/dashboard
+Staff:        staff@demo-negocio.com   → /admin/dashboard
+Cliente demo: usuario@reservly.com     → /dashboard
+
+Estado del deploy
+-----------------
+URL producción: https://appreservas.vercel.app
+Base de datos: Supabase PostgreSQL (misma instancia local y producción)
+Email: Resend con dominio kodo-labs.com verificado
+Pendiente verificar: AUTH_SECRET y NEXTAUTH_URL correctamente seteados en Vercel para que el login funcione en producción.
