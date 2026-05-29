@@ -70,8 +70,8 @@ function RegistroUsuarioForm() {
         return;
       }
       track("signup_completed", { method: "email", role: "USER" });
-      const verifyUrl = `/verificar-email?email=${encodeURIComponent(String(parsed.data.email))}${callbackUrl ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`;
-      router.push(verifyUrl);
+      const loginUrl = `/login?verified=1${callbackUrl ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`;
+      router.push(loginUrl);
     } catch {
       setError("Error de conexión");
       setLoading(false);
