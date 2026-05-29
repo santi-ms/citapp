@@ -456,8 +456,8 @@ export default function PublicBookingPage({ params }: { params: { slug: string }
 
     // Validación de invitado cuando no hay sesión
     if (!clientId) {
-      if (!guestFirstName.trim() || !guestLastName.trim() || !guestEmail.trim()) {
-        setConfirmError("Completá nombre, apellido y email para continuar.");
+      if (!guestFirstName.trim() || !guestLastName.trim() || !guestEmail.trim() || !guestPhone.trim()) {
+        setConfirmError("Completá nombre, apellido, celular y email para continuar.");
         return;
       }
     }
@@ -1109,9 +1109,9 @@ export default function PublicBookingPage({ params }: { params: { slug: string }
                     <div className="relative">
                       <Phone className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-text-muted" />
                       <input
-                        type="tel" value={guestPhone}
+                        type="tel" required value={guestPhone}
                         onChange={e => setGuestPhone(e.target.value)}
-                        placeholder="Celular (opcional)"
+                        placeholder="Celular (ej: 1161234567)"
                         className="w-full rounded-xl border border-border-subtle bg-background pl-9 pr-3 py-2.5 text-sm text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all"
                       />
                     </div>
@@ -1124,7 +1124,7 @@ export default function PublicBookingPage({ params }: { params: { slug: string }
                         className="w-full rounded-xl border border-border-subtle bg-background pl-9 pr-3 py-2.5 text-sm text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all"
                       />
                     </div>
-                    <p className="text-[11px] text-text-muted">Te enviaremos la confirmación al email ingresado.</p>
+                    <p className="text-[11px] text-text-muted">Te enviaremos la confirmación por WhatsApp y email.</p>
                   </div>
                 ) : (
                   /* ── Login / Registro ── */
