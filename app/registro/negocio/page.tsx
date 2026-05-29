@@ -86,6 +86,12 @@ function RegistroNegocioForm() {
         return;
       }
       track("signup_completed", { method: "email", role: "BUSINESS_OWNER" });
+
+      // Meta Pixel: conversión de registro completado
+      if (typeof window !== "undefined" && typeof (window as Window & { fbq?: (...args: unknown[]) => void }).fbq === "function") {
+        (window as Window & { fbq: (...args: unknown[]) => void }).fbq("track", "CompleteRegistration");
+      }
+
       const verifyUrl = `/verificar-email?email=${encodeURIComponent(parsed.data.email)}${callbackUrl ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`;
       router.push(verifyUrl);
     } catch {
