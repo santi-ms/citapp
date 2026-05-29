@@ -92,8 +92,9 @@ function RegistroNegocioForm() {
         (window as Window & { fbq: (...args: unknown[]) => void }).fbq("track", "CompleteRegistration");
       }
 
-      const verifyUrl = `/verificar-email?email=${encodeURIComponent(parsed.data.email)}${callbackUrl ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`;
-      router.push(verifyUrl);
+      // Auto-verificado: ir directo al login
+      const loginUrl = `/login?verified=1${callbackUrl ? `&callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`;
+      router.push(loginUrl);
     } catch {
       setError("Error de conexión");
       setLoading(false);
