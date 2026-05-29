@@ -154,7 +154,7 @@ function BookingRow({ booking, timeZone, onUpdate }: { booking: BookingFromApi; 
     <div className="rounded-xl bg-background overflow-hidden">
       <div className="flex items-center gap-3 px-4 py-3 hover:bg-primary-soft/40 transition-colors">
       {/* Avatar */}
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-700 text-sm font-bold">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary text-sm font-bold">
         {clientName[0]?.toUpperCase() ?? "?"}
       </div>
 
@@ -249,7 +249,7 @@ function BookingRow({ booking, timeZone, onUpdate }: { booking: BookingFromApi; 
           <button
             onClick={saveNotes}
             disabled={savingNotes}
-            className="flex items-center gap-1.5 rounded-lg bg-amber-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-600 transition-colors disabled:opacity-60"
+            className="flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container transition-colors disabled:opacity-60"
           >
             {savingNotes ? <span className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" /> : <Save className="h-3 w-3" />}
             Guardar nota
@@ -508,25 +508,25 @@ export function AdminDashboard() {
 
       {/* Banner plan FREE — progreso */}
       {plan === "FREE" && monthlyCount !== null && monthlyCount < 10 && (
-        <div className="flex items-center gap-4 rounded-2xl border border-orange-200 bg-orange-50 px-5 py-4">
+        <div className="flex items-center gap-4 rounded-2xl border border-primary/20 bg-primary-soft px-5 py-4">
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-1.5">
-              <p className="text-sm font-semibold text-orange-800">
+              <p className="text-sm font-semibold text-primary">
                 Plan Free · {monthlyCount}/10 reservas este mes
               </p>
-              <a href="/admin/plans" className="flex items-center gap-1 rounded-xl bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-600 transition-colors shrink-0 ml-3">
+              <a href="/admin/plans" className="flex items-center gap-1 rounded-xl bg-primary-soft0 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container transition-colors shrink-0 ml-3">
                 <Crown className="h-3.5 w-3.5" />
                 Actualizar a Pro
               </a>
             </div>
-            <div className="h-2 w-full rounded-full bg-orange-200 overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-primary/20 overflow-hidden">
               <div
-                className={cn("h-full rounded-full transition-all", monthlyCount >= 8 ? "bg-orange-500" : "bg-primary")}
+                className={cn("h-full rounded-full transition-all", monthlyCount >= 8 ? "bg-primary-soft0" : "bg-primary")}
                 style={{ width: `${Math.min((monthlyCount / 10) * 100, 100)}%` }}
               />
             </div>
             {monthlyCount >= 8 && (
-              <p className="text-xs text-orange-600 mt-1 font-medium">Te quedan {10 - monthlyCount} reservas este mes.</p>
+              <p className="text-xs text-primary mt-1 font-medium">Te quedan {10 - monthlyCount} reservas este mes.</p>
             )}
           </div>
         </div>
@@ -543,11 +543,11 @@ export function AdminDashboard() {
       {/* Stats row */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <StatCard
-          icon={<CalendarDays className="h-6 w-6 text-orange-600" />}
+          icon={<CalendarDays className="h-6 w-6 text-primary" />}
           label="Turnos hoy"
           value={loading ? "—" : metrics?.today.total ?? todayBookings.length}
           sub={`${confirmedToday} confirmados`}
-          accent="bg-orange-100"
+          accent="bg-primary-soft"
         />
         <StatCard
           icon={<CheckCircle2 className="h-6 w-6 text-green-600" />}
@@ -599,7 +599,7 @@ export function AdminDashboard() {
             )}
             {!loading && upcoming.length === 0 && (
               <div className="py-10 text-center px-4">
-                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50">
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft">
                   <svg viewBox="0 0 64 64" className="h-9 w-9" fill="none">
                     <rect x="8" y="14" width="48" height="42" rx="6" fill="#FED7AA"/>
                     <rect x="8" y="14" width="48" height="12" rx="6" fill="#FB923C"/>
@@ -667,11 +667,11 @@ export function AdminDashboard() {
                           key={b.id}
                           className={cn(
                             "flex items-center gap-3 rounded-xl px-3 py-2.5",
-                            isPast ? "opacity-50 bg-background" : "bg-orange-50"
+                            isPast ? "opacity-50 bg-background" : "bg-primary-soft"
                           )}
                         >
                           <div className="flex flex-col items-center w-10 shrink-0">
-                            <span className="text-[11px] font-bold text-orange-600 leading-none">
+                            <span className="text-[11px] font-bold text-primary leading-none">
                               {formatTime(b.startTime, businessTimezone)}
                             </span>
                           </div>

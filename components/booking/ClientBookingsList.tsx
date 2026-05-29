@@ -363,11 +363,11 @@ function BookingCard({ booking, onUpdate }: { booking: BookingFromApi; onUpdate:
           {/* Date badge */}
           <div className={cn(
             "flex flex-col items-center justify-center rounded-xl px-3 py-2.5 shrink-0 text-center min-w-[52px]",
-            isPast ? "bg-gray-50" : "bg-gradient-to-b from-orange-50 to-orange-100/50"
+            isPast ? "bg-gray-50" : "bg-gradient-to-b from-primary-soft to-primary-soft"
           )}>
             <span className={cn(
               "text-[10px] font-bold uppercase leading-none",
-              isPast ? "text-gray-400" : "text-orange-500"
+              isPast ? "text-gray-400" : "text-primary"
             )}>
               {new Date(booking.startTime).toLocaleDateString("es-AR", { timeZone, month: "short" })}
             </span>
@@ -376,7 +376,7 @@ function BookingCard({ booking, onUpdate }: { booking: BookingFromApi; onUpdate:
             </span>
             <span className={cn(
               "text-[10px] leading-none mt-0.5 font-medium",
-              isPast ? "text-gray-400" : "text-orange-500"
+              isPast ? "text-gray-400" : "text-primary"
             )}>
               {new Date(booking.startTime).toLocaleDateString("es-AR", { timeZone, weekday: "short" })}
             </span>
@@ -602,7 +602,7 @@ export function ClientBookingsList() {
   if (bookings.length === 0) {
     return (
       <div className="rounded-2xl bg-white overflow-hidden shadow-card ring-1 ring-black/[0.04]">
-        <div className="bg-gradient-to-br from-orange-50 via-orange-50/30 to-white px-6 pt-10 pb-8 text-center">
+        <div className="bg-gradient-to-br from-primary-soft via-primary-soft/30 to-white px-6 pt-10 pb-8 text-center">
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-primary-container shadow-lg shadow-primary/25">
             <CalendarDays className="h-10 w-10 text-white" />
           </div>
@@ -664,7 +664,7 @@ export function ClientBookingsList() {
       )}
 
       {/* CTA nueva reserva */}
-      <div className="rounded-2xl bg-gradient-to-br from-orange-50 to-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4 ring-1 ring-orange-100 shadow-card">
+      <div className="rounded-2xl bg-gradient-to-br from-primary-soft to-white p-6 flex flex-col sm:flex-row items-center justify-between gap-4 ring-1 ring-primary/10 shadow-card">
         <div>
           <p className="font-bold text-text">¿Necesitás otro turno?</p>
           <p className="text-sm text-text-muted mt-0.5">Reservá en segundos, sin llamadas ni esperas.</p>

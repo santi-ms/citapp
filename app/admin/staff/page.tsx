@@ -164,7 +164,7 @@ export default function StaffPage() {
           plan === "FREE" ? (
             <a
               href="/admin/plans"
-              className="flex items-center gap-2 rounded-xl bg-orange-100 px-4 py-2 text-sm font-medium text-orange-600 hover:bg-orange-200 transition-colors"
+              className="flex items-center gap-2 rounded-xl bg-primary-soft px-4 py-2 text-sm font-medium text-primary hover:bg-primary/20 transition-colors"
             >
               <Lock className="h-4 w-4" />
               Plan Pro
@@ -182,13 +182,13 @@ export default function StaffPage() {
       </div>
 
       {plan === "FREE" && (
-        <div className="flex items-center gap-3 rounded-2xl border border-orange-200 bg-orange-50 px-5 py-4">
-          <Crown className="h-5 w-5 text-orange-500 shrink-0" />
+        <div className="flex items-center gap-3 rounded-2xl border border-primary/20 bg-primary-soft px-5 py-4">
+          <Crown className="h-5 w-5 text-primary shrink-0" />
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-semibold text-orange-800">Plan Free: solo el dueño del negocio</p>
-            <p className="text-xs text-orange-600 mt-0.5">Actualizá al plan Pro para agregar empleados ilimitados.</p>
+            <p className="text-sm font-semibold text-primary">Plan Free: solo el dueño del negocio</p>
+            <p className="text-xs text-primary mt-0.5">Actualizá al plan Pro para agregar empleados ilimitados.</p>
           </div>
-          <a href="/admin/plans" className="shrink-0 rounded-xl bg-orange-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-orange-600 transition-colors">
+          <a href="/admin/plans" className="shrink-0 rounded-xl bg-primary-soft0 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container transition-colors">
             Actualizar
           </a>
         </div>

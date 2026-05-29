@@ -193,7 +193,7 @@ export default function AdminReportsPage() {
   if (plan === "FREE") {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center px-4">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-orange-600 mb-5">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-primary-soft text-primary mb-5">
           <Crown className="h-8 w-8" />
         </div>
         <h2 className="text-xl font-bold text-text mb-2">Reportes disponibles en el plan Pro</h2>
@@ -202,7 +202,7 @@ export default function AdminReportsPage() {
         </p>
         <a
           href="/admin/plans"
-          className="inline-flex items-center gap-2 rounded-xl bg-orange-500 px-6 py-3 text-sm font-semibold text-white hover:bg-orange-600 transition-colors"
+          className="inline-flex items-center gap-2 rounded-xl bg-primary-soft0 px-6 py-3 text-sm font-semibold text-white hover:bg-primary-container transition-colors"
         >
           <Crown className="h-4 w-4" />
           Ver plan Pro
@@ -260,11 +260,11 @@ export default function AdminReportsPage() {
           accent="bg-green-100"
         />
         <StatCard
-          icon={<Calendar className="h-5 w-5 text-orange-600" />}
+          icon={<Calendar className="h-5 w-5 text-primary" />}
           label="Turnos totales"
           value={filtered.length}
           sub={`${pending.length} pendientes`}
-          accent="bg-orange-100"
+          accent="bg-primary-soft"
         />
         <StatCard
           icon={<CheckCircle2 className="h-5 w-5 text-blue-600" />}

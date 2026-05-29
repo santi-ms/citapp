@@ -48,7 +48,7 @@ function ClientRow({ client }: { client: ClientSummary }) {
         className="flex w-full items-center gap-4 px-5 py-4 hover:bg-primary-soft/30 transition-colors text-left"
       >
         {/* Avatar */}
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-700 text-sm font-bold">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary text-sm font-bold">
           {initials(client.name, client.email)}
         </div>
 
@@ -125,7 +125,7 @@ function ClientRow({ client }: { client: ClientSummary }) {
               <p className="text-xs font-semibold text-text-muted mb-2">Servicios contratados</p>
               <div className="flex flex-wrap gap-2">
                 {client.services.map(s => (
-                  <span key={s} className="rounded-full bg-orange-100 text-orange-700 px-3 py-1 text-xs font-medium">{s}</span>
+                  <span key={s} className="rounded-full bg-primary-soft text-primary px-3 py-1 text-xs font-medium">{s}</span>
                 ))}
               </div>
             </div>
@@ -183,7 +183,7 @@ export default function AdminClientsPage() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {[
             { label: "Total clientes", value: clients.length, icon: <Users className="h-5 w-5 text-blue-600" />, bg: "bg-blue-100" },
-            { label: "Turnos totales", value: clients.reduce((s,c) => s+c.totalBookings, 0), icon: <Calendar className="h-5 w-5 text-orange-600" />, bg: "bg-orange-100" },
+            { label: "Turnos totales", value: clients.reduce((s,c) => s+c.totalBookings, 0), icon: <Calendar className="h-5 w-5 text-primary" />, bg: "bg-primary-soft" },
             { label: "Confirmados", value: clients.reduce((s,c) => s+c.confirmedBookings, 0), icon: <Calendar className="h-5 w-5 text-green-600" />, bg: "bg-green-100" },
             { label: "Ingresos totales", value: formatPrice(totalRevenue, currency), icon: <DollarSign className="h-5 w-5 text-emerald-600" />, bg: "bg-emerald-100" },
           ].map(stat => (

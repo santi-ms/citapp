@@ -52,7 +52,7 @@ const STATUS_DOT: Record<string, string> = {
 const STAFF_COLORS = [
   { bg: "bg-blue-50", border: "border-blue-400", text: "text-blue-800", pill: "bg-blue-100 text-blue-700" },
   { bg: "bg-purple-50", border: "border-purple-400", text: "text-purple-800", pill: "bg-purple-100 text-purple-700" },
-  { bg: "bg-orange-50", border: "border-orange-400", text: "text-orange-800", pill: "bg-orange-100 text-orange-700" },
+  { bg: "bg-primary-soft", border: "border-primary", text: "text-primary", pill: "bg-primary-soft text-primary" },
   { bg: "bg-pink-50", border: "border-pink-400", text: "text-pink-800", pill: "bg-pink-100 text-pink-700" },
   { bg: "bg-teal-50", border: "border-teal-400", text: "text-teal-800", pill: "bg-teal-100 text-teal-700" },
 ];
@@ -122,7 +122,7 @@ function BookingDetail({ booking, staffColorMap, onClose, onStatusChange, updati
           </div>
 
           <div className="flex items-start gap-3">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-orange-100 text-orange-600 text-xs font-bold">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary text-xs font-bold">
               {(booking.guestName ?? booking.client?.name ?? booking.client?.email ?? "?")[0].toUpperCase()}
             </div>
             <div>

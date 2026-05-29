@@ -1009,7 +1009,7 @@ export default function PublicBookingPage({ params }: { params: { slug: string }
 
             <div className="rounded-2xl bg-white shadow-card overflow-hidden ring-1 ring-black/[0.04]">
               {/* Service header */}
-              <div className="bg-gradient-to-br from-orange-50 to-white p-5 border-b border-border-subtle">
+              <div className="bg-gradient-to-br from-primary-soft to-white p-5 border-b border-border-subtle">
                 <div className="flex items-start gap-4">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white shadow-md shadow-primary/20 shrink-0">
                     <Calendar className="h-5 w-5" />

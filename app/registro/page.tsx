@@ -19,7 +19,7 @@ export default function RegistroSelectorPage() {
           {/* Opción Negocio */}
           <Link
             href="/registro/negocio"
-            className="group relative overflow-hidden rounded-2xl border-2 border-orange-200 bg-white p-6 shadow-card transition-all hover:border-orange-400 hover:shadow-lg hover:-translate-y-0.5"
+            className="group relative overflow-hidden rounded-2xl border-2 border-primary/20 bg-white p-6 shadow-card transition-all hover:border-primary hover:shadow-lg hover:-translate-y-0.5"
           >
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary to-primary-container" />
             <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-primary-container text-white shadow-md shadow-primary/20 mb-4">
@@ -32,7 +32,7 @@ export default function RegistroSelectorPage() {
             <ul className="mt-4 space-y-1.5">
               {["Página de reservas propia", "Panel de administración", "Gratis hasta 10 turnos/mes"].map(f => (
                 <li key={f} className="flex items-center gap-2 text-xs text-text-muted">
-                  <CheckCircle className="h-3.5 w-3.5 text-orange-500 shrink-0" />
+                  <CheckCircle className="h-3.5 w-3.5 text-primary shrink-0" />
                   {f}
                 </li>
               ))}

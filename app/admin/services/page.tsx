@@ -35,7 +35,7 @@ const DURATION_OPTIONS = [
 const SERVICE_ICONS = [Scissors, Stethoscope, Dumbbell, Sparkles, BookOpen, Wrench, Briefcase];
 
 const ICON_COLORS = [
-  "bg-orange-100 text-orange-600",
+  "bg-primary-soft text-primary",
   "bg-blue-100 text-blue-600",
   "bg-green-100 text-green-600",
   "bg-purple-100 text-purple-600",
@@ -394,7 +394,7 @@ export default function AdminServicesPage() {
       {!loading && services.length > 0 && (
         <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
           <div className="rounded-2xl bg-surface shadow-card px-5 py-4 flex items-center gap-4">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
               <Briefcase className="h-5 w-5" />
             </div>
             <div>
@@ -452,8 +452,8 @@ export default function AdminServicesPage() {
       {/* Empty state */}
       {!loading && services.length === 0 && (
         <div className="rounded-2xl bg-surface p-12 text-center shadow-card">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 mb-4">
-            <Briefcase className="h-7 w-7 text-orange-500" />
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft mb-4">
+            <Briefcase className="h-7 w-7 text-primary" />
           </div>
           <p className="font-semibold text-text">Sin servicios todavía</p>
           <p className="text-sm text-text-muted mt-1 mb-5">Creá tu primer servicio para que los clientes puedan reservar</p>
@@ -536,7 +536,7 @@ export default function AdminServicesPage() {
                   <button
                     onClick={() => setConfirmPause(service)}
                     disabled={deleting === service.id}
-                    className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-amber-600 hover:bg-amber-50 transition-colors disabled:opacity-50"
+                    className="flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-primary hover:bg-primary-soft transition-colors disabled:opacity-50"
                   >
                     <PauseCircle className="h-3.5 w-3.5" />
                     Pausar
@@ -608,7 +608,7 @@ export default function AdminServicesPage() {
               <button
                 onClick={() => handlePause(confirmPause)}
                 disabled={!!deleting}
-                className="flex-1 rounded-xl bg-amber-600 py-2.5 text-sm font-semibold text-white hover:bg-amber-700 transition-colors disabled:opacity-60"
+                className="flex-1 rounded-xl bg-primary py-2.5 text-sm font-semibold text-white hover:bg-primary-container transition-colors disabled:opacity-60"
               >
                 {deleting ? "Pausando..." : "Pausar"}
               </button>
