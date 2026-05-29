@@ -10,7 +10,6 @@ function isPublic(pathname: string) {
   return (
     PUBLIC_ROUTES.includes(pathname) ||
     pathname.startsWith("/api/auth") ||
-    pathname.startsWith("/api/admin/make-super-admin") ||
     pathname.startsWith("/reservar") ||
     pathname.startsWith("/b/")
   );
