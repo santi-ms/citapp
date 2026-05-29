@@ -44,10 +44,9 @@ function OnboardingNegocioForm() {
 
       track("business_onboarding_completed", { businessName: businessName.trim() });
 
-      // Refrescar la sesión para que tenga el businessId nuevo
+      // Hard reload para que el browser re-fetchee la sesión con el nuevo rol/businessId
       await update();
-
-      router.replace(callbackUrl || "/admin/dashboard");
+      window.location.href = callbackUrl || "/admin/dashboard";
     } catch {
       setError("Error de conexión");
       setLoading(false);
