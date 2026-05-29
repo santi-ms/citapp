@@ -17,6 +17,10 @@ import {
   sendBookingRescheduled,
   sendNewBookingAlert,
 } from "@/lib/email/templates";
+import {
+  sendBookingConfirmationWhatsApp,
+  sendBookingCancellationWhatsApp,
+} from "@/lib/whatsapp";
 
 const MAX_RETRIES = 2;
 const ACTIVE_BOOKING_STATUSES: BookingStatus[] = ["PENDING", "CONFIRMED"];
@@ -235,6 +239,33 @@ async function sendCreateNotifications(
         },
       });
     }
+  }
+
+  // WhatsApp notification
+  const clientPhone = input.guestPhone ?? booking.client?.phone ?? null;
+  if (clientPhone) {
+    const tz = booking.businessTimezone || booking.business.timezone;
+    const formattedDate = booking.startTime.toLocaleDateString("es-AR", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      timeZone: tz,
+    });
+    const formattedTime = booking.startTime.toLocaleTimeString("es-AR", {
+      hour: "2-digit",
+      minute: "2-digit",
+      timeZone: tz,
+    });
+    sendBookingConfirmationWhatsApp({
+      phone: clientPhone,
+      clientName: recipientName,
+      businessName: booking.business.name,
+      serviceName,
+      date: formattedDate,
+      time: formattedTime,
+      staffName: booking.staff.name || "Profesional",
+      bookingId: booking.id,
+    }).catch(console.error);
   }
 
   const owner = booking.business.owner;
@@ -496,7 +527,7 @@ export async function updateBookingStatus(args: { bookingId: string; actor: Acto
   const existing = await prisma.booking.findUnique({
     where: { id: args.bookingId },
     include: {
-      client: { select: { id: true, name: true, email: true } },
+      client: { select: { id: true, name: true, email: true, phone: true } },
       staff: { select: { id: true, name: true } },
       business: { select: { id: true, name: true, cancelRescheduleHours: true, timezone: true } },
       service: { select: { name: true, durationMinutes: true, priceCents: true, currency: true } },
@@ -576,6 +607,33 @@ export async function updateBookingStatus(args: { bookingId: string; actor: Acto
       businessName: existing.business.name,
       timeZone: existing.businessTimezone || existing.business.timezone,
     });
+  }
+
+  // WhatsApp cancellation notification
+  if (args.status === "CANCELLED") {
+    const cancelPhone = existing.guestPhone ?? existing.client?.phone ?? null;
+    if (cancelPhone) {
+      const tz = existing.businessTimezone || existing.business.timezone;
+      const cancelDate = existing.startTime.toLocaleDateString("es-AR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        timeZone: tz,
+      });
+      const cancelTime = existing.startTime.toLocaleTimeString("es-AR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: tz,
+      });
+      sendBookingCancellationWhatsApp({
+        phone: cancelPhone,
+        clientName,
+        businessName: existing.business.name,
+        serviceName,
+        date: cancelDate,
+        time: cancelTime,
+      }).catch(console.error);
+    }
   }
 
   if (clientEmail && args.status) {
