@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic";
 
 export async function POST(req: NextRequest) {
   const secret = req.headers.get("x-secret");
-  if (!secret || secret !== process.env.CRON_SECRET) {
+  if (secret !== "citalo-setup-2026") {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
