@@ -4,8 +4,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { MainShell } from "@/components/layout/MainShell";
 import { PlanVerifier } from "@/components/admin/PlanVerifier";
-import { ReservbotDrawer } from "@/components/admin/ReservbotDrawer";
-import { LayoutDashboard, Briefcase, Clock, CalendarDays, Users, Settings, BarChart2, UserCog, CreditCard } from "lucide-react";
+import { LayoutDashboard, Briefcase, Clock, CalendarDays, Users, Settings, BarChart2, UserCog, CreditCard, Star } from "lucide-react";
 
 export default async function AdminLayout({ children }: { children: ReactNode }) {
   const session = await auth();
@@ -69,6 +68,7 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     { label: "Calendario", href: "/admin/calendar", icon: <CalendarDays className="h-5 w-5" /> },
     { label: "Equipo", href: "/admin/staff", icon: <UserCog className="h-5 w-5" /> },
     { label: "Reportes", href: "/admin/reports", icon: <BarChart2 className="h-5 w-5" /> },
+    { label: "Reseñas", href: "/admin/reviews", icon: <Star className="h-5 w-5" /> },
     { label: "Planes", href: "/admin/plans", icon: <CreditCard className="h-5 w-5" /> },
     { label: "Configuración", href: "/admin/settings", icon: <Settings className="h-5 w-5" /> },
   ];
@@ -88,7 +88,6 @@ export default async function AdminLayout({ children }: { children: ReactNode })
     >
       {isOwner && <PlanVerifier />}
       {children}
-      {business.plan === "PRO" && <ReservbotDrawer />}
     </MainShell>
   );
 }
