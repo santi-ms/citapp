@@ -175,9 +175,9 @@ export default function DashboardPage() {
                   <div className="h-1 bg-gradient-to-r from-primary via-orange-400 to-amber-400" />
                   <div className="p-5 flex flex-col flex-1">
                     <div className="flex items-center gap-2 mb-4">
-                      <Sparkles className="h-3.5 w-3.5 text-orange-500" />
-                      <span className="text-xs font-bold uppercase tracking-widest text-orange-500">Próximo turno</span>
-                      <span className="ml-auto rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-semibold text-orange-600 ring-1 ring-primary/20">
+                      <Sparkles className="h-3.5 w-3.5 text-primary" />
+                      <span className="text-xs font-bold uppercase tracking-widest text-primary">Próximo turno</span>
+                      <span className="ml-auto rounded-full bg-primary-soft px-2.5 py-0.5 text-[11px] font-semibold text-primary ring-1 ring-primary/20">
                         {timeUntil(nextBooking.startTime)}
                       </span>
                     </div>
@@ -266,9 +266,9 @@ export default function DashboardPage() {
                     >
                       <div className={cn(
                         "flex h-11 w-11 shrink-0 flex-col items-center justify-center rounded-xl text-center",
-                        isPast ? "bg-gray-100" : "bg-gradient-to-b from-orange-50 to-orange-100/50"
+                        isPast ? "bg-gray-100" : "bg-gradient-to-b from-primary-soft to-primary-soft"
                       )}>
-                        <span className={cn("text-[9px] font-bold uppercase leading-none", isPast ? "text-gray-400" : "text-orange-500")}>{month}</span>
+                        <span className={cn("text-[9px] font-bold uppercase leading-none", isPast ? "text-gray-400" : "text-primary")}>{month}</span>
                         <span className="text-lg font-bold leading-tight text-text">{day}</span>
                       </div>
                       <div className="min-w-0 flex-1">
@@ -288,7 +288,7 @@ export default function DashboardPage() {
           {/* ── Empty state primer uso ── */}
           {bookings.length === 0 && (
             <div className="rounded-2xl bg-white shadow-card overflow-hidden ring-1 ring-black/[0.04]">
-              <div className="bg-gradient-to-br from-orange-50 via-orange-50/30 to-white px-6 pt-10 pb-8 text-center">
+              <div className="bg-gradient-to-br from-primary-soft via-primary-soft/30 to-white px-6 pt-10 pb-8 text-center">
                 <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-primary to-primary-container shadow-lg shadow-primary/30">
                   <Calendar className="h-10 w-10 text-white" />
                 </div>

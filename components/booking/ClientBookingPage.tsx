@@ -276,14 +276,14 @@ export function ClientBookingPage({ initialServiceId }: Props) {
                   className={cn(
                     "group flex flex-col rounded-2xl border-2 p-5 text-left transition-all hover:shadow-card",
                     active
-                      ? "border-primary bg-orange-50 shadow-card"
+                      ? "border-primary bg-primary-soft shadow-card"
                       : "border-border-subtle bg-surface hover:border-primary/50"
                   )}
                 >
                   {/* Service icon placeholder */}
                   <div className={cn(
                     "flex h-10 w-10 items-center justify-center rounded-xl text-lg mb-3 transition-colors",
-                    active ? "bg-primary text-white" : "bg-orange-100 text-orange-600"
+                    active ? "bg-primary text-white" : "bg-primary-soft text-primary"
                   )}>
                     ✦
                   </div>
@@ -323,7 +323,7 @@ export function ClientBookingPage({ initialServiceId }: Props) {
             >
               <ArrowLeft className="h-4 w-4 text-text-muted" />
             </button>
-            <div className="flex-1 flex items-center gap-3 rounded-2xl bg-orange-50 border border-orange-200 px-4 py-2.5">
+            <div className="flex-1 flex items-center gap-3 rounded-2xl bg-primary-soft border border-primary/20 px-4 py-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-white text-base shrink-0">✦</div>
               <div className="min-w-0 flex-1">
                 <p className="font-semibold text-sm text-text truncate">{selectedService.name}</p>
@@ -465,7 +465,7 @@ export function ClientBookingPage({ initialServiceId }: Props) {
           </div>
 
           {/* Summary card */}
-          <div className="rounded-2xl border-2 border-primary/20 bg-orange-50 p-6 space-y-4">
+          <div className="rounded-2xl border-2 border-primary/20 bg-primary-soft p-6 space-y-4">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-white text-xl shrink-0">✦</div>
               <div>

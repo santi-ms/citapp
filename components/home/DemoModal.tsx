@@ -166,7 +166,7 @@ export function DemoButton() {
         onClick={() => { setOpen(true); setActiveStep(0); }}
         className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-2xl border border-gray-200 bg-white px-5 py-3 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:border-gray-300 hover:bg-gray-50 hover:shadow-md"
       >
-        <Play className="h-4 w-4 text-orange-500" />
+        <Play className="h-4 w-4 text-primary" />
         Ver cómo funciona
       </button>
 
@@ -177,7 +177,7 @@ export function DemoButton() {
         >
           <div className="w-full max-w-md rounded-3xl bg-white shadow-2xl overflow-hidden max-h-[90dvh] overflow-y-auto">
             {/* Header */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-orange-50 to-white">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 bg-gradient-to-r from-primary-soft to-white">
               <div className="flex items-center gap-2">
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-primary-container shadow-sm">
                   <Sparkles className="h-3.5 w-3.5 text-white" />

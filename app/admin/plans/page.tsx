@@ -21,7 +21,7 @@ const PLAN_ICONS: Record<string, React.ReactNode> = {
 
 const PLAN_COLORS: Record<string, string> = {
   FREE: "border-border-subtle",
-  PRO: "border-orange-400 shadow-orange-100 shadow-lg",
+  PRO: "border-primary shadow-primary/10 shadow-lg",
 };
 
 const PLAN_BADGE: Record<string, string | null> = {
@@ -189,14 +189,14 @@ function PlansContent() {
           <div className="flex items-center gap-3">
             <div className={cn(
               "flex h-10 w-10 items-center justify-center rounded-xl",
-              currentPlan === "PRO" ? "bg-orange-100 text-orange-600" : "bg-surface-muted text-text-muted"
+              currentPlan === "PRO" ? "bg-primary-soft text-primary" : "bg-surface-muted text-text-muted"
             )}>
               {PLAN_ICONS[currentPlan]}
             </div>
             <div>
               <p className="text-sm font-semibold text-text">Plan actual: <span className="text-primary">{PLANS[currentPlan].name}</span></p>
               {cancelledUntil ? (
-                <p className="text-xs text-orange-600">Cancelado — activo hasta el {cancelledUntil}</p>
+                <p className="text-xs text-primary">Cancelado — activo hasta el {cancelledUntil}</p>
               ) : periodEnd ? (
                 <p className="text-xs text-text-muted">Próxima renovación: {periodEnd}</p>
               ) : null}
@@ -241,7 +241,7 @@ function PlansContent() {
                 {badge && !isCurrent && (
                   <span className={cn(
                     "absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-semibold text-white",
-                    "bg-orange-500"
+                    "bg-primary-soft0"
                   )}>
                     {badge}
                   </span>
@@ -254,7 +254,7 @@ function PlansContent() {
 
                 <div className={cn(
                   "flex h-12 w-12 items-center justify-center rounded-2xl mb-4",
-                  planKey === "PRO" ? "bg-orange-100 text-orange-600" : "bg-surface-muted text-text-muted"
+                  planKey === "PRO" ? "bg-primary-soft text-primary" : "bg-surface-muted text-text-muted"
                 )}>
                   {PLAN_ICONS[planKey]}
                 </div>
@@ -274,7 +274,7 @@ function PlansContent() {
                 <ul className="space-y-2 flex-1 mb-6">
                   {plan.features.map(f => (
                     <li key={f} className="flex items-start gap-2 text-sm text-text-muted">
-                      <Check className={cn("h-4 w-4 mt-0.5 shrink-0", planKey === "PRO" ? "text-orange-500" : "text-green-500")} />
+                      <Check className={cn("h-4 w-4 mt-0.5 shrink-0", planKey === "PRO" ? "text-primary" : "text-green-500")} />
                       {f}
                     </li>
                   ))}
@@ -298,7 +298,7 @@ function PlansContent() {
                     disabled={!!checkingOut}
                     className={cn(
                       "w-full rounded-xl py-2.5 text-sm font-semibold text-white transition-all flex items-center justify-center gap-2",
-                      "bg-orange-500 hover:bg-orange-600",
+                      "bg-primary-soft0 hover:bg-primary-container",
                       checkingOut && "opacity-60 cursor-not-allowed"
                     )}
                   >

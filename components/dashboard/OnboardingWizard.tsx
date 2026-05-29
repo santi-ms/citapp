@@ -167,8 +167,8 @@ function ServiceStep({ onComplete }: { onComplete: () => void }) {
   return (
     <div className="space-y-6">
       <div className="text-center">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 mb-3">
-          <Briefcase className="h-7 w-7 text-orange-600" />
+        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft mb-3">
+          <Briefcase className="h-7 w-7 text-primary" />
         </div>
         <h2 className="text-xl font-bold text-text">Creá tu primer servicio</h2>
         <p className="text-sm text-text-muted mt-1 max-w-sm mx-auto">
@@ -479,9 +479,9 @@ function ShareStep({ slug, businessName, onComplete }: { slug: string; businessN
         </div>
         <h2 className="text-xl font-bold text-text">
           <span className="inline-flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-amber-500" />
+            <Sparkles className="h-5 w-5 text-primary" />
             Todo listo
-            <Sparkles className="h-5 w-5 text-amber-500" />
+            <Sparkles className="h-5 w-5 text-primary" />
           </span>
         </h2>
         <p className="text-sm text-text-muted mt-1 max-w-sm mx-auto">
@@ -606,7 +606,7 @@ export function OnboardingWizard({ onComplete }: { onComplete: () => void }) {
   return (
     <div className="rounded-2xl bg-surface shadow-card overflow-hidden">
       {/* Header */}
-      <div className="flex items-center justify-between bg-gradient-to-r from-orange-500 to-amber-500 px-6 py-4">
+      <div className="flex items-center justify-between bg-gradient-to-r from-primary to-primary-container px-6 py-4">
         <div>
           <h1 className="text-lg font-bold text-white">Configurá tu negocio</h1>
           <p className="text-sm text-white/80">3 pasos rápidos para empezar a recibir reservas</p>

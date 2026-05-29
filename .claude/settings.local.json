@@ -7,7 +7,10 @@
       "Bash(timeout 10 bash:*)",
       "Bash(npm install:*)",
       "Bash(npx prisma:*)",
-      "Bash(node -e \":*)"
+      "Bash(node -e \":*)",
+      "mcp__6a2fe381-1f9b-4fa8-9705-6e36458cd914__list_teams",
+      "mcp__6a2fe381-1f9b-4fa8-9705-6e36458cd914__list_projects",
+      "mcp__6a2fe381-1f9b-4fa8-9705-6e36458cd914__get_project"
     ],
     "deny": [],
     "ask": []

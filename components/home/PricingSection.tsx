@@ -33,8 +33,8 @@ const PLANS = [
     price: 14999,
     priceNote: null,
     icon: <Crown className="h-5 w-5" />,
-    iconBg: "bg-orange-100 text-orange-600",
-    border: "border-orange-400 shadow-lg shadow-orange-100",
+    iconBg: "bg-primary-soft text-primary",
+    border: "border-primary shadow-lg shadow-primary/10",
     badge: "Recomendado",
     badgeColor: "bg-primary text-white",
     cta: "Suscribirse",
@@ -116,7 +116,7 @@ export function PricingSection() {
                     <li key={f} className="flex items-start gap-2 text-sm text-gray-600">
                       <Check className={cn(
                         "h-4 w-4 mt-0.5 shrink-0",
-                        plan.key === "PRO" ? "text-orange-500" : "text-green-500"
+                        plan.key === "PRO" ? "text-primary" : "text-green-500"
                       )} />
                       {f}
                     </li>
