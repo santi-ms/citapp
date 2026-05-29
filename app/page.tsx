@@ -23,7 +23,6 @@ import {
 import { PricingSection } from "@/components/home/PricingSection";
 import { DemoButton } from "@/components/home/DemoModal";
 import { AutoHideNav } from "@/components/home/AutoHideNav";
-import { ReservbotShowcase } from "@/components/home/ReservbotShowcase";
 
 export const metadata: Metadata = {
   title: "Citalo — Sistema de turnos online para tu negocio",
@@ -42,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Citalo — Sistema de turnos online para tu negocio",
     description:
-      "Gestioná tu agenda online y recibí reservas 24/7. Tus clientes eligen servicio, fecha y hora sin llamadas ni WhatsApp. Probalo gratis.",
+      "Gestioná tu agenda online y recibí reservas 24/7. Tus clientes eligen servicio, fecha y hora y reciben confirmación automática por WhatsApp. Probalo gratis.",
     url: "https://citalo.ar",
     siteName: "Citalo",
     locale: "es_AR",
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Citalo — Sistema de turnos online",
     description:
-      "Recibí reservas 24/7 sin llamadas ni WhatsApp. Sistema de turnos online para profesionales y negocios.",
+      "Recibí reservas 24/7 con confirmaciones automáticas por WhatsApp. Sistema de turnos online para profesionales y negocios.",
   },
 };
 
@@ -96,7 +95,7 @@ const jsonLd = {
   applicationCategory: "BusinessApplication",
   operatingSystem: "Web",
   description:
-    "Citalo es un sistema de gestión de turnos online para profesionales y negocios. Permite recibir reservas 24/7, gestionar la agenda y enviar confirmaciones automáticas.",
+    "Citalo es un sistema de gestión de turnos online para profesionales y negocios. Permite recibir reservas 24/7, gestionar la agenda y enviar confirmaciones automáticas por WhatsApp.",
   offers: {
     "@type": "Offer",
     price: "0",
@@ -401,7 +400,7 @@ export default function HomePage() {
 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 mt-6">
             {[
-              { icon: <Bell className="h-5 w-5" />, color: "bg-amber-500", title: "Emails automáticos", desc: "Confirmaciones y recordatorios se envían solos." },
+              { icon: <Bell className="h-5 w-5" />, color: "bg-green-500", title: "WhatsApp automático", desc: "Confirmaciones y recordatorios llegan por WhatsApp sin que hagas nada." },
               { icon: <Shield className="h-5 w-5" />, color: "bg-red-500", title: "Política de cancelación", desc: "Definí horas de anticipación mínima para cambios." },
               { icon: <BarChart3 className="h-5 w-5" />, color: "bg-emerald-500", title: "Reportes y métricas", desc: "Ingresos, servicios populares y horarios pico." },
               { icon: <Smartphone className="h-5 w-5" />, color: "bg-purple-500", title: "100% mobile", desc: "Tus clientes reservan desde cualquier dispositivo." },
@@ -418,7 +417,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ReservbotShowcase />
 
       {/* ── SEO Content ── */}
       <section aria-label="Qué es Citalo" className="bg-gray-50 px-5 py-16">
@@ -435,7 +433,7 @@ export default function HomePage() {
                 title: "Sistema de reservas para tu negocio",
                 icon: <Building2 className="h-5 w-5" />,
                 color: "bg-blue-50 text-blue-600",
-                text: <>Con Citalo creás tu perfil en minutos: configurás tus servicios, horarios y generás tu link para compartir. Cada reserva dispara una confirmación automática por email. La solución de <strong>gestión de turnos</strong> más simple para profesionales independientes.</>,
+                text: <>Con Citalo creás tu perfil en minutos: configurás tus servicios, horarios y generás tu link para compartir. Cada reserva dispara una confirmación automática por WhatsApp. La solución de <strong>gestión de turnos</strong> más simple para profesionales independientes.</>,
               },
               {
                 title: "Beneficios de digitalizar tu agenda",
