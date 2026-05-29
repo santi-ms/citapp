@@ -49,8 +49,8 @@ function PostLoginRedirect() {
     if (isNewUser && from === "registro-negocio") {
       fetch("/api/onboarding/upgrade-role", { method: "POST" })
         .then(() => update())
-        .then(() => router.replace(callbackUrl ? `/onboarding/negocio?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/onboarding/negocio"))
-        .catch(() => router.replace(callbackUrl ? `/onboarding/negocio?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/onboarding/negocio"));
+        .then(() => { window.location.href = callbackUrl ? `/onboarding/negocio?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/onboarding/negocio"; })
+        .catch(() => { window.location.href = callbackUrl ? `/onboarding/negocio?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/onboarding/negocio"; });
       return;
     }
 
