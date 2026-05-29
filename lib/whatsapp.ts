@@ -106,6 +106,65 @@ export async function sendBookingConfirmationWhatsApp(params: {
 }
 
 /**
+ * Sends a 24h reminder WhatsApp message.
+ */
+export async function sendBookingReminderWhatsApp(params: {
+  phone: string;
+  clientName: string;
+  businessName: string;
+  serviceName: string;
+  date: string;
+  time: string;
+  staffName: string;
+}): Promise<void> {
+  const chatId = formatArgentinePhone(params.phone);
+
+  const message = [
+    `⏰ *Recordatorio — ${params.businessName}*`,
+    ``,
+    `Hola ${params.clientName}! Te recordamos que mañana tenés turno:`,
+    ``,
+    `📋 *Servicio:* ${params.serviceName}`,
+    `👤 *Profesional:* ${params.staffName}`,
+    `📅 *Fecha:* ${params.date}`,
+    `🕐 *Horario:* ${params.time} hs`,
+    ``,
+    `Si necesitás cancelar o cambiar el horario, respondé este mensaje.`,
+  ].join("\n");
+
+  await sendWhatsAppMessage(chatId, message);
+}
+
+/**
+ * Sends a 2h reminder WhatsApp message.
+ */
+export async function sendBookingReminder2hWhatsApp(params: {
+  phone: string;
+  clientName: string;
+  businessName: string;
+  serviceName: string;
+  date: string;
+  time: string;
+  staffName: string;
+}): Promise<void> {
+  const chatId = formatArgentinePhone(params.phone);
+
+  const message = [
+    `🔔 *Tu turno es en 2 horas — ${params.businessName}*`,
+    ``,
+    `Hola ${params.clientName}! En 2 horas tenés:`,
+    ``,
+    `📋 *Servicio:* ${params.serviceName}`,
+    `👤 *Profesional:* ${params.staffName}`,
+    `🕐 *Horario:* ${params.time} hs`,
+    ``,
+    `¡Te esperamos! 👋`,
+  ].join("\n");
+
+  await sendWhatsAppMessage(chatId, message);
+}
+
+/**
  * Sends a booking cancellation WhatsApp message.
  */
 export async function sendBookingCancellationWhatsApp(params: {
