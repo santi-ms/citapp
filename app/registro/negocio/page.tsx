@@ -13,6 +13,7 @@ const schema = z
   .object({
     name: z.string().min(1, "Tu nombre es obligatorio"),
     email: z.string().email("Email inválido"),
+    phone: z.string().min(6, "Ingresá un teléfono válido"),
     password: z.string().min(8, "Mínimo 8 caracteres"),
     confirmPassword: z.string(),
     businessName: z.string().min(1, "El nombre del negocio es obligatorio"),
@@ -32,6 +33,7 @@ function RegistroNegocioForm() {
   const [form, setForm] = useState({
     name: "",
     email: "",
+    phone: "",
     password: "",
     confirmPassword: "",
     businessName: "",
@@ -74,6 +76,7 @@ function RegistroNegocioForm() {
         body: JSON.stringify({
           name: parsed.data.name,
           email: parsed.data.email,
+          phone: parsed.data.phone,
           password: parsed.data.password,
           role: "BUSINESS_OWNER",
           businessName: parsed.data.businessName,
@@ -88,8 +91,8 @@ function RegistroNegocioForm() {
       track("signup_completed", { method: "email", role: "BUSINESS_OWNER" });
 
       // Meta Pixel: conversión de registro completado
-      if (typeof window !== "undefined" && typeof (window as Window & { fbq?: (...args: unknown[]) => void }).fbq === "function") {
-        (window as Window & { fbq: (...args: unknown[]) => void }).fbq("track", "CompleteRegistration");
+      if (typeof window !== "undefined" && typeof (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq === "function") {
+        (window as unknown as { fbq: (...args: unknown[]) => void }).fbq("track", "CompleteRegistration");
       }
 
       // Auto-verificado: ir directo al login
@@ -243,6 +246,20 @@ function RegistroNegocioForm() {
                   <p className="mt-1 text-xs text-red-500">{fieldErrors.email}</p>
                 )}
               </div>
+            </div>
+
+            <div>
+              <label className="mb-1.5 block text-xs font-semibold text-text">WhatsApp / Teléfono</label>
+              <input
+                type="tel"
+                value={form.phone}
+                onChange={set("phone")}
+                className="w-full rounded-xl border border-border-subtle bg-background px-3.5 py-3 text-sm text-text outline-none focus:border-primary focus:ring-2 focus:ring-primary/10 transition-all"
+                placeholder="Ej: 3764 123456"
+              />
+              {fieldErrors.phone && (
+                <p className="mt-1 text-xs text-red-500">{fieldErrors.phone}</p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

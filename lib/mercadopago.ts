@@ -19,7 +19,7 @@ export const PLANS = {
   },
   PRO: {
     name: "Pro",
-    price: 14999,
+    price: 8999,
     planId: process.env.MP_PLAN_PRO ?? null,
     currency: "ARS",
     features: [

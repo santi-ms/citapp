@@ -1,9 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/auth";
+import { mp } from "@/lib/mercadopago";
+import { PreApproval } from "mercadopago";
 import { BusinessStatus, PlanType } from "@prisma/client";
 
 export const dynamic = "force-dynamic";
+
+function getRealSubscriptionId(mpSubscriptionId: string | null) {
+  if (!mpSubscriptionId) return null;
+  if (mpSubscriptionId.startsWith("pending:")) return mpSubscriptionId.slice("pending:".length);
+  if (mpSubscriptionId.startsWith("cancelled:")) return mpSubscriptionId.slice("cancelled:".length);
+  return mpSubscriptionId;
+}
 
 // PATCH → activar/desactivar/cambiar plan
 export async function PATCH(
@@ -19,9 +28,43 @@ export async function PATCH(
     const body = await request.json();
     const { status, plan } = body;
 
-    const updateData: { status?: BusinessStatus; plan?: PlanType } = {};
+    const updateData: {
+      status?: BusinessStatus;
+      plan?: PlanType;
+      mpSubscriptionId?: string | null;
+      subscriptionEndDate?: Date | null;
+    } = {};
     if (status) updateData.status = status as BusinessStatus;
-    if (plan) updateData.plan = plan as PlanType;
+    if (plan) {
+      updateData.plan = plan as PlanType;
+      // Al bajar manualmente a FREE, limpiar datos de suscripción MP
+      // para que el webhook y verify no reactiven PRO automáticamente.
+      if (plan === "FREE") {
+        updateData.mpSubscriptionId = null;
+        updateData.subscriptionEndDate = null;
+
+        // Cancelar la suscripción en MercadoPago para que no quede "authorized"
+        // y el verify endpoint no la redescubra y reactive PRO.
+        const current = await prisma.business.findUnique({
+          where: { id: params.id },
+          select: { mpSubscriptionId: true },
+        });
+        const realSubId = getRealSubscriptionId(current?.mpSubscriptionId ?? null);
+        if (realSubId) {
+          try {
+            const preapproval = new PreApproval(mp);
+            const sub = await preapproval.get({ id: realSubId });
+            if (sub.status !== "cancelled") {
+              await preapproval.update({ id: realSubId, body: { status: "cancelled" } });
+              console.log("Super admin: cancelled MP subscription", realSubId, "for business", params.id);
+            }
+          } catch (mpErr) {
+            // No bloquear el downgrade si MP falla
+            console.error("Super admin: could not cancel MP subscription", realSubId, mpErr);
+          }
+        }
+      }
+    }
 
     const updated = await prisma.business.update({
       where: { id: params.id },

@@ -514,14 +514,14 @@ export function AdminDashboard() {
               <p className="text-sm font-semibold text-primary">
                 Plan Free · {monthlyCount}/10 reservas este mes
               </p>
-              <a href="/admin/plans" className="flex items-center gap-1 rounded-xl bg-primary-soft0 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container transition-colors shrink-0 ml-3">
+              <a href="/admin/plans" className="flex items-center gap-1 rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container transition-colors shrink-0 ml-3">
                 <Crown className="h-3.5 w-3.5" />
                 Actualizar a Pro
               </a>
             </div>
             <div className="h-2 w-full rounded-full bg-primary/20 overflow-hidden">
               <div
-                className={cn("h-full rounded-full transition-all", monthlyCount >= 8 ? "bg-primary-soft0" : "bg-primary")}
+                className={cn("h-full rounded-full transition-all", monthlyCount >= 8 ? "bg-warning" : "bg-primary")}
                 style={{ width: `${Math.min((monthlyCount / 10) * 100, 100)}%` }}
               />
             </div>

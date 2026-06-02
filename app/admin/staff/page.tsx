@@ -188,7 +188,7 @@ export default function StaffPage() {
             <p className="text-sm font-semibold text-primary">Plan Free: solo el dueño del negocio</p>
             <p className="text-xs text-primary mt-0.5">Actualizá al plan Pro para agregar empleados ilimitados.</p>
           </div>
-          <a href="/admin/plans" className="shrink-0 rounded-xl bg-primary-soft0 px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container transition-colors">
+          <a href="/admin/plans" className="shrink-0 rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary-container transition-colors">
             Actualizar
           </a>
         </div>
