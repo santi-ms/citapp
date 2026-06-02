@@ -241,7 +241,7 @@ function PlansContent() {
                 {badge && !isCurrent && (
                   <span className={cn(
                     "absolute -top-3 left-1/2 -translate-x-1/2 rounded-full px-3 py-1 text-xs font-semibold text-white",
-                    "bg-primary-soft0"
+                    "bg-primary"
                   )}>
                     {badge}
                   </span>
@@ -298,7 +298,7 @@ function PlansContent() {
                     disabled={!!checkingOut}
                     className={cn(
                       "w-full rounded-xl py-2.5 text-sm font-semibold text-white transition-all flex items-center justify-center gap-2",
-                      "bg-primary-soft0 hover:bg-primary-container",
+                      "bg-primary hover:bg-primary-container",
                       checkingOut && "opacity-60 cursor-not-allowed"
                     )}
                   >

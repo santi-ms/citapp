@@ -28,7 +28,7 @@ async function uniqueSlug(base: string): Promise<string> {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, password, role, businessName } = body;
+    const { name, email, phone, password, role, businessName } = body;
 
     if (!email || !password) {
       return NextResponse.json(
@@ -69,6 +69,7 @@ export async function POST(request: NextRequest) {
         data: {
           name: name || null,
           email: String(email),
+          phone: phone ? String(phone) : null,
           password: hashed,
           role: "BUSINESS_OWNER",
           emailVerified: new Date(), // auto-verificado

@@ -120,6 +120,12 @@ export async function GET() {
 
     const hasPendingMarker = business.mpSubscriptionId?.startsWith("pending:");
 
+    // Si no hay pending marker ni mpSubscriptionId, el negocio fue bajado a FREE
+    // manualmente (por super admin). No buscar suscripciones en MP para no re-activar.
+    if (!hasPendingMarker && !business.mpSubscriptionId) {
+      return NextResponse.json({ activated: false });
+    }
+
     // Limpiar pending markers viejos (mas de 10 minutos) para que no queden en la DB.
     if (hasPendingMarker && business.updatedAt) {
       const tenMinAgo = new Date(Date.now() - 10 * 60 * 1000);

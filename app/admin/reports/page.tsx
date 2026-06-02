@@ -202,7 +202,7 @@ export default function AdminReportsPage() {
         </p>
         <a
           href="/admin/plans"
-          className="inline-flex items-center gap-2 rounded-xl bg-primary-soft0 px-6 py-3 text-sm font-semibold text-white hover:bg-primary-container transition-colors"
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-white hover:bg-primary-container transition-colors"
         >
           <Crown className="h-4 w-4" />
           Ver plan Pro

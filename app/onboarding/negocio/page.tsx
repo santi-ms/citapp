@@ -45,8 +45,8 @@ function OnboardingNegocioForm() {
       track("business_onboarding_completed", { businessName: businessName.trim() });
 
       // Meta Pixel: conversión de registro completado
-      if (typeof window !== "undefined" && typeof (window as Window & { fbq?: (...args: unknown[]) => void }).fbq === "function") {
-        (window as Window & { fbq: (...args: unknown[]) => void }).fbq("track", "CompleteRegistration");
+      if (typeof window !== "undefined" && typeof (window as unknown as { fbq?: (...args: unknown[]) => void }).fbq === "function") {
+        (window as unknown as { fbq: (...args: unknown[]) => void }).fbq("track", "CompleteRegistration");
       }
 
       // Hard reload para que el browser re-fetchee la sesión con el nuevo rol/businessId
