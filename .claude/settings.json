@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(git add:*)",
-      "Bash(git commit -m \"Add prisma generate to build script for Vercel deployment:*)",
-      "Bash(git push:*)"
-    ]
-  }
-}
