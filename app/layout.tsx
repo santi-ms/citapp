@@ -1,15 +1,21 @@
 ﻿import type { Metadata } from "next";
 import Script from "next/script";
 import "../styles/globals.css";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { SessionProvider } from "@/components/providers/SessionProvider";
 import { PostHogProvider } from "@/components/providers/PostHogProvider";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
+// Fuentes servidas desde el repo para que el build no dependa de Google Fonts.
+const inter = localFont({
+  src: "./fonts/inter-latin-variable.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+const jakarta = localFont({
+  src: "./fonts/plus-jakarta-sans-latin-variable.woff2",
   variable: "--font-jakarta",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "200 800",
   display: "swap",
 });
 
